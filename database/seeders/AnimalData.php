@@ -122,4 +122,156 @@ final class AnimalData
         'Shrew opossum' => [null, []], 'Honey possum' => [null, []], 'Kowari' => [null, []], 'Planigale' => [null, []],
         'Ningaui' => [null, []], 'Mulgara' => [null, []],
     ];
+
+    /**
+     * Dog breeds recognised by the major kennel clubs, plus a few popular crossbreeds.
+     *
+     * @var array<string, array{0: string|null, 1: list<string>}>
+     */
+    public const array DOG_BREEDS = [
+        'Labrador Retriever' => [null, ['labrador', 'lab']], 'Golden Retriever' => [null, ['golden']],
+        'German Shepherd' => [null, ['alsatian', 'german shepherd dog']], 'Bulldog' => [null, ['english bulldog', 'british bulldog']],
+        'French Bulldog' => [null, ['frenchie']], 'Poodle' => [null, ['toy poodle', 'standard poodle']], 'Beagle' => [null, []],
+        'Rottweiler' => [null, []], 'Dachshund' => [null, ['sausage dog', 'wiener dog', 'doxie']], 'Yorkshire Terrier' => [null, ['yorkie']],
+        'Boxer' => ['Boxer (dog)', []], 'Siberian Husky' => [null, ['husky']], 'Great Dane' => [null, []],
+        'Dobermann' => [null, ['doberman', 'doberman pinscher']], 'Chihuahua' => ['Chihuahua (dog)', []], 'Pug' => [null, []],
+        'Shih Tzu' => [null, []], 'Border Collie' => [null, []], 'Cocker Spaniel' => [null, ['english cocker spaniel']],
+        'Pomeranian' => ['Pomeranian dog', []], 'Corgi' => ['Welsh Corgi', ['pembroke welsh corgi', 'cardigan welsh corgi', 'welsh corgi']],
+        'Maltese' => ['Maltese dog', []], 'Shiba Inu' => [null, ['shiba']], 'Akita' => ['Akita (dog)', ['akita inu']],
+        'Chow Chow' => [null, ['chow']], 'Dalmatian' => ['Dalmatian (dog)', []], 'Saint Bernard' => ['St. Bernard (dog)', ['st bernard']],
+        'Bernese Mountain Dog' => [null, []], 'Newfoundland' => ['Newfoundland dog', []], 'Greyhound' => [null, []], 'Whippet' => [null, []],
+        'Basset Hound' => [null, ['basset']], 'Bloodhound' => [null, []], 'Bull Terrier' => [null, []],
+        'Pit Bull' => ['American Pit Bull Terrier', ['pitbull', 'american pit bull terrier']],
+        'Staffordshire Bull Terrier' => [null, ['staffie', 'staffy']], 'Jack Russell Terrier' => [null, ['jack russell']],
+        'West Highland White Terrier' => [null, ['westie']], 'Scottish Terrier' => [null, ['scottie']],
+        'Schnauzer' => [null, ['miniature schnauzer', 'giant schnauzer']], 'Bichon Frisé' => [null, ['bichon', 'bichon frise']],
+        'Cavalier King Charles Spaniel' => [null, ['cavalier', 'king charles spaniel']], 'Australian Shepherd' => [null, ['aussie']],
+        'Shetland Sheepdog' => [null, ['sheltie']], 'Old English Sheepdog' => [null, []], 'Rough Collie' => [null, ['collie', 'lassie']],
+        'Samoyed' => ['Samoyed dog', []], 'Alaskan Malamute' => [null, ['malamute']], 'Weimaraner' => [null, []], 'Vizsla' => [null, []],
+        'Rhodesian Ridgeback' => [null, []], 'Afghan Hound' => [null, []], 'Saluki' => [null, []], 'Borzoi' => [null, []],
+        'Irish Wolfhound' => [null, []], 'Great Pyrenees' => [null, ['pyrenean mountain dog']], 'Mastiff' => ['English Mastiff', ['english mastiff']],
+        'Bullmastiff' => [null, []], 'Cane Corso' => [null, []], 'Shar Pei' => [null, ['shar-pei']], 'Lhasa Apso' => [null, []],
+        'Pekingese' => [null, []], 'Papillon' => ['Papillon dog', []], 'Basenji' => [null, []], 'Boston Terrier' => [null, []],
+        'Airedale Terrier' => [null, ['airedale']], 'English Springer Spaniel' => [null, ['springer spaniel', 'springer']],
+        'Brittany' => ['Brittany dog', ['brittany spaniel']], 'Pointer' => ['Pointer (dog breed)', ['english pointer']],
+        'Irish Setter' => [null, ['red setter']], 'English Setter' => [null, []], 'Labradoodle' => [null, []], 'Cockapoo' => [null, []],
+        'Goldendoodle' => [null, []], 'Xoloitzcuintle' => [null, ['xolo', 'mexican hairless']], 'Leonberger' => [null, []],
+        'Keeshond' => [null, []], 'Chinese Crested' => ['Chinese Crested Dog', ['chinese crested dog']], 'Italian Greyhound' => [null, []],
+        'Dogo Argentino' => [null, []], 'Belgian Malinois' => ['Malinois dog', ['malinois']], 'Komondor' => [null, []],
+        'Puli' => ['Puli dog', []], 'Bedlington Terrier' => [null, []], 'Kooikerhondje' => [null, []], 'Cairn Terrier' => [null, []],
+        'Border Terrier' => [null, []], 'Australian Cattle Dog' => [null, ['blue heeler', 'heeler']],
+        'Kelpie' => ['Australian Kelpie', ['australian kelpie']], 'Tibetan Mastiff' => [null, []], 'Kangal' => ['Kangal Shepherd Dog', []],
+        'Anatolian Shepherd' => [null, []], 'Jindo' => ['Korean Jindo', ['korean jindo']], 'Thai Ridgeback' => [null, []],
+        'Azawakh' => [null, []], 'Pharaoh Hound' => [null, []], 'Bracco Italiano' => [null, []], 'Lagotto Romagnolo' => [null, []],
+        'Havanese' => ['Havanese dog', []], 'Coton de Tuléar' => [null, ['coton de tulear']], 'Affenpinscher' => [null, []],
+        'Miniature Pinscher' => [null, ['min pin']], 'Norwich Terrier' => [null, []], 'Dandie Dinmont Terrier' => [null, []],
+        'Otterhound' => [null, []], 'Clumber Spaniel' => [null, []], 'Sloughi' => [null, []], 'Tosa' => ['Tosa (dog)', ['tosa inu']],
+        'Hovawart' => [null, []], 'Cão de Água' => ['Portuguese Water Dog', ['portuguese water dog']],
+    ];
+
+    /**
+     * Living and recently extinct sharks.
+     *
+     * @var array<string, array{0: string|null, 1: list<string>}>
+     */
+    public const array SHARKS = [
+        'Great white shark' => [null, ['great white', 'white shark']],
+        'Hammerhead shark' => [null, ['hammerhead', 'great hammerhead', 'scalloped hammerhead']], 'Tiger shark' => [null, []],
+        'Bull shark' => [null, []], 'Whale shark' => [null, []], 'Basking shark' => [null, []],
+        'Shortfin mako shark' => [null, ['mako', 'mako shark', 'shortfin mako']], 'Longfin mako shark' => [null, ['longfin mako']],
+        'Blue shark' => [null, []], 'Nurse shark' => [null, []], 'Lemon shark' => [null, []], 'Thresher shark' => [null, ['thresher']],
+        'Megamouth shark' => [null, ['megamouth']], 'Goblin shark' => [null, []], 'Greenland shark' => [null, []],
+        'Frilled shark' => [null, []], 'Cookiecutter shark' => [null, ['cookie cutter shark']], 'Wobbegong' => [null, ['carpet shark']],
+        'Angelshark' => [null, ['angel shark']], 'Blacktip reef shark' => [null, []], 'Blacktip shark' => [null, []],
+        'Whitetip reef shark' => [null, []], 'Oceanic whitetip shark' => [null, ['oceanic whitetip']], 'Sandbar shark' => [null, []],
+        'Porbeagle' => [null, []], 'Salmon shark' => [null, []], 'Spiny dogfish' => [null, ['dogfish', 'spurdog']],
+        'Catshark' => ['Scyliorhinidae', ['cat shark']], 'Bluntnose sixgill shark' => [null, ['sixgill', 'sixgill shark']],
+        'Broadnose sevengill shark' => [null, ['sevengill', 'sevengill shark']], 'Horn shark' => [null, []], 'Zebra shark' => [null, []],
+        'Leopard shark' => [null, []], 'Bamboo shark' => [null, []], 'Epaulette shark' => [null, []], 'Port Jackson shark' => [null, []],
+        'Silky shark' => [null, []], 'Galápagos shark' => [null, ['galapagos shark']], 'Dusky shark' => [null, []],
+        'Sand tiger shark' => [null, ['sand tiger', 'grey nurse shark', 'ragged-tooth shark']],
+        'Lanternshark' => ['Etmopteridae', ['lantern shark']], 'Pacific sleeper shark' => [null, ['sleeper shark']],
+        'Swell shark' => [null, []], 'Grey reef shark' => [null, ['gray reef shark']], 'Caribbean reef shark' => [null, []],
+        'Bonnethead' => [null, ['bonnethead shark']], 'Pygmy shark' => [null, []], 'Megalodon' => [null, []],
+        'Spinner shark' => [null, []], 'Copper shark' => [null, ['bronze whaler']], 'Tawny nurse shark' => [null, []],
+        'Speartooth shark' => [null, []], 'Ganges shark' => [null, []],
+    ];
+
+    /**
+     * Mammals that live in the sea: whales, dolphins, seals, sea cows and their relatives.
+     *
+     * @var array<string, array{0: string|null, 1: list<string>}>
+     */
+    public const array MARINE_MAMMALS = [
+        'Whale' => [null, []], 'Dolphin' => [null, []], 'Blue whale' => [null, []], 'Humpback whale' => [null, ['humpback']],
+        'Sperm whale' => [null, ['cachalot']], 'Orca' => [null, ['killer whale']], 'Bottlenose dolphin' => [null, []],
+        'Porpoise' => [null, ['harbour porpoise', 'harbor porpoise']], 'Narwhal' => [null, []], 'Beluga whale' => [null, ['beluga', 'white whale']],
+        'Fin whale' => [null, []], 'Minke whale' => [null, ['minke']], 'Gray whale' => [null, ['grey whale']],
+        'Bowhead whale' => [null, ['bowhead']], 'Right whale' => [null, ['north atlantic right whale', 'southern right whale']],
+        'Sei whale' => [null, []], 'Bryde\'s whale' => [null, []], 'Pilot whale' => [null, []],
+        'Cuvier\'s beaked whale' => [null, ['beaked whale']], 'Pygmy sperm whale' => [null, []], 'False killer whale' => [null, []],
+        'Risso\'s dolphin' => [null, []], 'Spinner dolphin' => [null, []], 'Common dolphin' => [null, []], 'Dusky dolphin' => [null, []],
+        'Hector\'s dolphin' => [null, []], 'Commerson\'s dolphin' => [null, []], 'Irrawaddy dolphin' => [null, []],
+        'Atlantic white-sided dolphin' => [null, []], 'Vaquita' => [null, []], 'Dall\'s porpoise' => [null, []],
+        'Seal' => ['Earless seal', ['true seal']], 'Harbor seal' => [null, ['harbour seal', 'common seal']], 'Grey seal' => [null, ['gray seal']],
+        'Harp seal' => [null, []], 'Elephant seal' => [null, []], 'Leopard seal' => [null, []], 'Weddell seal' => [null, []],
+        'Ringed seal' => [null, []], 'Hooded seal' => [null, []], 'Bearded seal' => [null, []], 'Crabeater seal' => [null, []],
+        'Monk seal' => [null, ['hawaiian monk seal', 'mediterranean monk seal']], 'Fur seal' => [null, ['northern fur seal', 'antarctic fur seal']],
+        'Sea lion' => [null, ['california sea lion']], 'Steller sea lion' => [null, []], 'Walrus' => [null, []],
+        'Manatee' => [null, ['sea cow']], 'Dugong' => [null, []], 'Steller\'s sea cow' => [null, []], 'Sea otter' => [null, []],
+        'Marine otter' => [null, []], 'Polar bear' => [null, []],
+    ];
+
+    /**
+     * Sea creatures without a backbone: molluscs, crustaceans, cnidarians, echinoderms, sponges and more.
+     *
+     * @var array<string, array{0: string|null, 1: list<string>}>
+     */
+    public const array SEA_INVERTEBRATES = [
+        'Octopus' => [null, []], 'Squid' => [null, []], 'Jellyfish' => [null, ['jelly']], 'Crab' => [null, []], 'Lobster' => [null, []],
+        'Shrimp' => [null, ['prawn']], 'Starfish' => [null, ['sea star']], 'Sea urchin' => [null, ['urchin']], 'Sea cucumber' => [null, []],
+        'Coral' => [null, []], 'Sea anemone' => [null, ['anemone']], 'Clam' => [null, []], 'Oyster' => [null, []], 'Mussel' => [null, []],
+        'Scallop' => [null, []], 'Sea sponge' => ['Sponge', ['sponge']], 'Nudibranch' => [null, []], 'Cuttlefish' => [null, []],
+        'Nautilus' => [null, []], 'Krill' => [null, []], 'Barnacle' => [null, []], 'Sea slug' => [null, []], 'Conch' => [null, []],
+        'Abalone' => [null, ['paua']], 'Whelk' => [null, []], 'Hermit crab' => [null, []], 'Mantis shrimp' => [null, []],
+        'Horseshoe crab' => [null, []], 'Brittle star' => [null, []], 'Comb jelly' => ['Ctenophora', ['ctenophore']],
+        'Portuguese man o\' war' => [null, ['man o war', 'man of war', 'bluebottle']], 'Box jellyfish' => [null, ['sea wasp']],
+        'Sea pen' => [null, []], 'Crinoid' => [null, ['feather star', 'sea lily']], 'Limpet' => [null, []], 'Cowrie' => [null, ['cowry']],
+        'Sea snail' => [null, []], 'Giant squid' => [null, []], 'Colossal squid' => [null, []], 'Vampire squid' => [null, []],
+        'Sea butterfly' => [null, []], 'Salp' => [null, []], 'Copepod' => [null, []], 'Giant isopod' => [null, ['isopod']],
+        'Christmas tree worm' => [null, []], 'Bobbit worm' => [null, []], 'Sea spider' => [null, []], 'King crab' => [null, ['red king crab']],
+        'Spider crab' => ['Japanese spider crab', ['japanese spider crab']], 'Langoustine' => ['Nephrops norvegicus', ['scampi', 'norway lobster']],
+        'Spiny lobster' => [null, ['rock lobster']], 'Blue-ringed octopus' => [null, []], 'Dumbo octopus' => [null, []],
+        'Moon jellyfish' => [null, []], 'Lion\'s mane jellyfish' => [null, []], 'Sand dollar' => [null, []], 'Sea angel' => [null, []],
+        'Amphipod' => [null, []], 'Giant tube worm' => ['Riftia pachyptila', ['tube worm', 'tubeworm']], 'Yeti crab' => [null, []],
+        'Sea squirt' => [null, ['tunicate']], 'Cockle' => ['Cockle (bivalve)', []], 'Periwinkle' => ['Common periwinkle', ['winkle']],
+        'Razor clam' => [null, []], 'Geoduck' => [null, []], 'Argonaut' => ['Argonaut (animal)', ['paper nautilus']],
+    ];
+
+    /**
+     * Non-avian dinosaurs, plus Archaeopteryx. Pterosaurs and marine reptiles aren't dinosaurs.
+     *
+     * @var array<string, array{0: string|null, 1: list<string>}>
+     */
+    public const array DINOSAURS = [
+        'Tyrannosaurus' => [null, ['t rex', 'trex', 't-rex', 'tyrannosaurus rex']], 'Triceratops' => [null, []],
+        'Velociraptor' => [null, ['raptor']], 'Stegosaurus' => [null, []], 'Brachiosaurus' => [null, []], 'Diplodocus' => [null, []],
+        'Spinosaurus' => [null, []], 'Ankylosaurus' => [null, []], 'Allosaurus' => [null, []], 'Iguanodon' => [null, []],
+        'Parasaurolophus' => [null, []], 'Pachycephalosaurus' => [null, []], 'Apatosaurus' => [null, []], 'Brontosaurus' => [null, []],
+        'Carnotaurus' => [null, []], 'Giganotosaurus' => [null, []], 'Gallimimus' => [null, []], 'Deinonychus' => [null, []],
+        'Dilophosaurus' => [null, []], 'Compsognathus' => [null, []], 'Argentinosaurus' => [null, []], 'Therizinosaurus' => [null, []],
+        'Oviraptor' => [null, []], 'Protoceratops' => [null, []], 'Maiasaura' => [null, []], 'Edmontosaurus' => [null, []],
+        'Corythosaurus' => [null, []], 'Microraptor' => [null, []], 'Utahraptor' => [null, []], 'Baryonyx' => [null, []],
+        'Suchomimus' => [null, []], 'Styracosaurus' => [null, []], 'Mamenchisaurus' => [null, []], 'Ceratosaurus' => [null, []],
+        'Megalosaurus' => [null, []], 'Kentrosaurus' => [null, []], 'Plateosaurus' => [null, []], 'Coelophysis' => [null, []],
+        'Herrerasaurus' => [null, []], 'Eoraptor' => [null, []], 'Troodon' => [null, []], 'Albertosaurus' => [null, []],
+        'Gorgosaurus' => [null, []], 'Tarbosaurus' => [null, []], 'Yutyrannus' => [null, []], 'Nodosaurus' => [null, []],
+        'Euoplocephalus' => [null, []], 'Dreadnoughtus' => [null, []], 'Patagotitan' => [null, []], 'Amargasaurus' => [null, []],
+        'Psittacosaurus' => [null, []], 'Hadrosaurus' => [null, []], 'Lambeosaurus' => [null, []], 'Carcharodontosaurus' => [null, []],
+        'Acrocanthosaurus' => [null, []], 'Majungasaurus' => [null, []], 'Sinosauropteryx' => [null, []], 'Archaeopteryx' => [null, []],
+        'Pentaceratops' => [null, []], 'Centrosaurus' => [null, []], 'Chasmosaurus' => [null, []], 'Torosaurus' => [null, []],
+        'Saltasaurus' => [null, []], 'Camarasaurus' => [null, []], 'Supersaurus' => [null, []], 'Ouranosaurus' => [null, []],
+        'Shantungosaurus' => [null, []], 'Minmi' => ['Minmi (dinosaur)', []], 'Leaellynasaura' => [null, []],
+        'Muttaburrasaurus' => [null, []], 'Stygimoloch' => [null, []], 'Dracorex' => [null, []], 'Sauropelta' => [null, []],
+    ];
 }

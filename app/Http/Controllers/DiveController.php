@@ -8,7 +8,9 @@ use App\Http\Requests\StoreDiveRequest;
 use App\Models\Dive;
 use App\Models\Question;
 use App\Services\AnswerScorer;
+use Illuminate\Contracts\Session\Session;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Collection;
 use Illuminate\View\View;
 
 class DiveController extends Controller
@@ -38,26 +40,47 @@ class DiveController extends Controller
 
     public function store(StoreDiveRequest $request): RedirectResponse
     {
-        $questionIds = Question::query()
-            ->active()
-            ->inRandomOrder()
-            ->limit(Dive::QUESTIONS_PER_DIVE)
-            ->pluck('id');
+        $activeIds = Question::query()->active()->pluck('id');
 
         abort_if(
-            $questionIds->count() < Dive::QUESTIONS_PER_DIVE,
+            $activeIds->count() < Dive::QUESTIONS_PER_DIVE,
             503,
             'Not enough questions are loaded. Run `php artisan db:seed --class=QuestionSeeder`.'
         );
 
         $dive = Dive::create([
             'player_name' => $request->playerName(),
-            'question_ids' => $questionIds->all(),
+            'question_ids' => $this->drawQuestionIds($request->session(), $activeIds),
         ]);
 
         $request->session()->push(Dive::SESSION_KEY, $dive->id);
 
         return redirect()->route('dives.show', $dive);
+    }
+
+    /**
+     * Deal a dive's questions like a shuffled deck: a session is asked every question in the bank once
+     * before any repeats. When fewer than a dive's worth are left, it gets all of them, topped up from
+     * the rest of the bank, and those top-ups start the next round.
+     *
+     * @param  Collection<int, int>  $activeIds
+     * @return list<int>
+     */
+    private function drawQuestionIds(Session $session, Collection $activeIds): array
+    {
+        $seen = collect($session->get(Dive::SEEN_QUESTIONS_SESSION_KEY, []))->intersect($activeIds);
+        $drawn = $activeIds->diff($seen)->shuffle()->take(Dive::QUESTIONS_PER_DIVE);
+
+        if ($drawn->count() < Dive::QUESTIONS_PER_DIVE) {
+            $seen = $activeIds->diff($drawn)->shuffle()->take(Dive::QUESTIONS_PER_DIVE - $drawn->count());
+            $drawn = $drawn->concat($seen)->shuffle();
+        } else {
+            $seen = $seen->concat($drawn);
+        }
+
+        $session->put(Dive::SEEN_QUESTIONS_SESSION_KEY, $seen->values()->all());
+
+        return $drawn->values()->all();
     }
 
     /**

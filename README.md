@@ -17,7 +17,7 @@ Answers are checked as you type them in: a typo gets *Did you mean "Skull"?* (pr
 
 Every question has a complete answer key. An answer only scores if it's on the key; nicknames and spellings count ("soccer" → Football, "UPenn" → Penn, "Bosnia" → Bosnia and Herzegovina).
 
-A correct answer scores **10 to 100 points, in steps of 10**, by how rarely people would think of it compared with that question's most popular answer:
+A correct answer scores **10 to 100 points, in steps of 10**, by how rarely people would think of it compared with that question's most popular answers:
 
 | Points | Rarity | Fish class | Could be a… |
 |---|---|---|---|
@@ -28,17 +28,26 @@ A correct answer scores **10 to 100 points, in steps of 10**, by how rarely peop
 | 80–90 | Legendary (gold) | Anglerfish | anglerfish, viperfish or gulper eel |
 | 100 | Mythic (shimmer) | Snailfish | snailfish or barreleye |
 
-The most popular answer is worth 10; an answer at least 100× rarer is worth 100. In between the curve is generous, so moderately rare answers score well.
+The question's favourite answer is worth 10 and its rarest answers 100, on every question, however short its answer key. Rarity is measured against the average of the top three answers, so one viral answer can't make everything else look rare.
 
 ### Where "how common" comes from
 
-There's no official API for how often an answer is searched, so popularity comes from three places:
+There's no official API for how often people think of an answer, so popularity comes from free public data, combined per question:
 
-- **Wikipedia page views:** how often each answer's article was read in the last 60 days, the closest public measure of how often people look something up.
-- **Datamuse word frequency:** a small boost for everyday words, applied only when the answer's own name is its article (so "Quark" the cheese isn't inflated by physics).
-- **Other players:** every answer given is counted. Popularity starts from Wikipedia and the crowd gradually takes over, so the first person to say something rare scores more than the tenth.
+| Signal | What it measures | Source |
+|---|---|---|
+| QRank | Long-term views across every Wikimedia project | Local dump from [qrank.toolforge.org](https://qrank.toolforge.org) |
+| Wikidata sitelinks | How many Wikipedias and sister projects have an entry for it | Wikidata API |
+| Median monthly views | The middle of the last 12 months of English Wikipedia views, ignoring a single viral month | Wikimedia page-view API |
+| Spoken frequency | How often the word is said in film and TV subtitles (Zipf scale) | Local [SUBTLEX-US](https://www.ugent.be/pp/experimentele-psychologie/en/research/documents/subtlexus) word list |
 
-Popularity is measured ahead of time by an artisan command (see below), so nothing is looked up while you play.
+Within each question every signal is log-scaled and standardized, then blended (35% QRank, 30% sitelinks, 20% spoken frequency, 15% monthly views) into a **salience** score. A softmax turns salience into each answer's **prior share** of guesses; a question's shares add up to 1.
+
+- When an answer's article needed a different name (Turkey → "Domestic turkey"), its spoken frequency counts at 35% weight, since part of the word's everyday use belongs to its other meanings.
+- Answers with no Wikipedia article are usually the most obscure on a curated key, so they join the rare tail instead of being treated as typical.
+- **Other players** take over gradually. The prior counts as 60 imaginary divers spread across the question, and every real answer is added on top. During a question's first 30 answers they count at half strength, so a few testers can't collapse a rare answer. Only *earlier* divers count, so the first person to find a rare answer gets full rarity.
+
+Popularity is measured ahead of time by artisan commands (see below), so nothing is looked up while you play.
 
 ### The dive
 
@@ -57,12 +66,13 @@ Your total score sets your depth. Each zone gets a fair share of the score, so a
 
 ## The questions
 
-28 questions, 7 drawn at random per dive:
+42 questions, 7 per dive. Questions are dealt like a shuffled deck: each browser session gets every question once before any repeat, so the 42 make six dives with no repeats. When fewer than 7 are left, the dive gets all of them, topped up from the rest, and those top-ups start the next round.
 
-- **Science and nature:** chemical elements, bones of the human body, constellations, planets and dwarf planets, types of cloud, SI units, flightless birds
-- **Animals:** farm animals, zoo animals, the cat family, marsupials
-- **Food:** Asian dishes, pasta, cheeses, spices
-- **Culture:** Shakespeare plays, Greek letters, Olympian Greek gods, Norse gods, Chinese zodiac animals, tarot major arcana, EU languages, Paris 2024 Olympic sports
+- **Science and nature:** chemical elements, bones of the human body, constellations, planets and dwarf planets, types of cloud, SI units, flightless birds, trees, gemstones
+- **Sea life:** sharks, sea mammals, sea creatures without a backbone
+- **Animals:** farm animals, zoo animals, the cat family, marsupials, dog breeds, dinosaurs
+- **Food:** Asian dishes, pasta, cheeses, spices, tropical fruits, culinary herbs, breads
+- **Culture:** Shakespeare plays, Greek letters, Olympian Greek gods, Norse gods, Chinese zodiac animals, tarot major arcana, EU languages, Paris 2024 Olympic sports, orchestra instruments, dance styles, famous painters, mythical creatures
 - **Geography:** flags with red, countries bordering exactly two others, landlocked countries, island countries, European capitals
 
 ## Getting started
@@ -75,6 +85,7 @@ cp .env.example .env
 php artisan key:generate
 php artisan migrate
 php artisan db:seed --class=QuestionSeeder
+php artisan krillion:sync-datasets
 php artisan krillion:fetch-popularity
 npm install
 npm run build
@@ -83,17 +94,27 @@ php artisan serve
 
 Then open http://localhost:8000. With [Laravel Herd](https://herd.laravel.com) the site is also served at http://krillion.test without `artisan serve`.
 
-`krillion:fetch-popularity` measures every answer on Wikipedia. It's resumable, so if it's interrupted just run it again; `--fresh` re-measures everything. Without it the game still works, but every answer scores as "typical".
+`krillion:sync-datasets` downloads QRank (~125 MB) and SUBTLEX-US into `storage/app/datasets` (git-ignored). `krillion:fetch-popularity` then measures every answer and computes each question's prior shares. It's resumable, so if it's interrupted just run it again. Its options:
+
+| Option | Does |
+|---|---|
+| `--fresh` | Re-measure answers that were already measured |
+| `--question=pasta` | Only one question (slug or id) |
+| `--recompute-only` | Recompute prior shares from stored signals, with no requests; for tuning |
+| `--inspect` | Print every answer's signals, prior share and cold-start points |
+
+The tuning knobs are `SalienceModel::SOFTMAX_TEMPERATURE` (lower makes favourites take more of the guesses) and `AnswerScorer::GENEROSITY_CURVE`. Without any measurements the game still works, but every answer on a question scores alike.
 
 For development with live-reloading assets, run `composer run dev` (or `npm run dev` alongside `php artisan serve`).
 
 ### Wikipedia rate limits
 
-Wikimedia allows about 10 requests a minute from clients without contact details, and about 200 a minute when the User-Agent includes an email address or URL. The popularity command batches 50 articles per request and waits out rate limits on its own, but it's much faster if you identify yourself in `.env`:
+Wikimedia allows about 10 requests a minute from clients without contact details, and about 200 a minute when the User-Agent includes an email address or URL. The popularity command batches 50 articles (or Wikidata items) per request and waits out rate limits on its own, but it's much faster if you identify yourself in `.env`:
 
 ```dotenv
 WIKIPEDIA_USER_AGENT="MyKrillion/1.0 (you@example.com)"
 WIKIPEDIA_REQUESTS_PER_MINUTE=150
+WIKIPEDIA_PAGEVIEWS_REQUESTS_PER_MINUTE=100
 ```
 
 ### Windows notes
@@ -129,8 +150,10 @@ Re-seeding is safe: existing rows are updated in place, answers removed from a k
 | Piece | Where |
 |---|---|
 | Matching typed answers, aliases and "did you mean" suggestions | `app/Services/AnswerMatcher.php`, `AnswerChecker.php` |
-| Scoring and crowd counts | `app/Services/AnswerScorer.php` |
-| Wikipedia page views and Datamuse frequency | `app/Services/WikipediaPopularity.php`, `app/Console/Commands/FetchPopularity.php` |
+| Scoring: crowd blending, top-three anchor and points | `app/Services/AnswerScorer.php` |
+| Turning signals into prior shares | `app/Services/SalienceModel.php` |
+| Wikipedia, Wikidata and page-view requests | `app/Services/PopularitySignalService.php`, `app/Console/Commands/FetchPopularity.php` |
+| QRank and SUBTLEX-US datasets | `app/Services/QrankIndex.php`, `SubtlexFrequencyService.php`, `app/Console/Commands/SyncDatasets.php` |
 | Fish classes, rarity tiers and species | `app/Enums/FishClass.php` |
 | Ocean zones and depth | `app/Enums/DepthZone.php`, `app/Models/Dive.php` |
 | Pages | `resources/views/dives` (boat, question, final catch, results) |

@@ -45,6 +45,7 @@ class DiveAnswerController extends Controller
                         'answer_key' => $scored->key,
                         'points' => $scored->points,
                         'pageviews' => $scored->pageviews,
+                        'monthly_views' => $scored->monthlyViews,
                         'prior_divers' => $scored->priorDivers,
                         'fish_class' => $scored->fishClass,
                     ]);

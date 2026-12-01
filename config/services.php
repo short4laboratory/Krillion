@@ -39,7 +39,22 @@ return [
     'wikipedia' => [
         'user_agent' => env('WIKIPEDIA_USER_AGENT', 'WordGameBot/1.0 (Laravel HTTP client)'),
         'requests_per_minute' => (int) env('WIKIPEDIA_REQUESTS_PER_MINUTE', 9),
+        'pageviews_requests_per_minute' => (int) env('WIKIPEDIA_PAGEVIEWS_REQUESTS_PER_MINUTE', 100),
         'timeout' => (int) env('WIKIPEDIA_TIMEOUT', 10),
+    ],
+
+    /*
+     * Free offline datasets read by `krillion:sync-datasets` and `krillion:fetch-popularity`.
+     * storage/app is git-ignored apart from its private/ and public/ folders, so the downloads stay local.
+     */
+    'qrank' => [
+        'url' => env('QRANK_URL', 'https://qrank.toolforge.org/download/qrank.csv.gz'),
+        'path' => storage_path('app/datasets/qrank.csv.gz'),
+    ],
+
+    'subtlex' => [
+        'url' => env('SUBTLEX_URL', 'https://www.ugent.be/pp/experimentele-psychologie/en/research/documents/subtlexus/subtlexus2.zip'),
+        'path' => storage_path('app/datasets/subtlex_us.tsv'),
     ],
 
     'slack' => [

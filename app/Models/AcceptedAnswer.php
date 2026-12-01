@@ -13,11 +13,16 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  *
  * - key / alias_keys: normalized forms that match it ("bosnia" for Bosnia and Herzegovina)
  * - article: the Wikipedia article to measure, when the label alone would be ambiguous
- * - pageviews: Wikipedia page views over the last 60 days (how often people look it up)
- * - dictionary_frequency: Datamuse word frequency per million words, a small boost for everyday words
- * - weight: the combined popularity used for scoring (see WikipediaPopularity::weightFor)
+ * - resolved_article / wikidata_qid: the Wikipedia article and Wikidata item it was measured by
+ * - is_disambiguated: the article needed a different name than the answer ("Domestic turkey" for Turkey)
+ * - sitelinks_count, qrank_score, median_monthly_views, subtlex_zipf: the raw popularity signals
+   (median monthly views are also shown to players as evidence)
+ * - salience_score / prior_share: how readily people think of it, and its share of the question's guesses
+ *   before any player answers (all of a question's prior shares sum to 1; see SalienceModel)
+ * - pageviews / dictionary_frequency / weight: the previous popularity measure (60-day views plus Datamuse),
+ *   kept for comparison
  */
-#[Fillable(['question_id', 'key', 'label', 'article', 'alias_keys', 'resolved_article', 'pageviews', 'dictionary_frequency', 'weight', 'popularity_fetched_at'])]
+#[Fillable(['question_id', 'key', 'label', 'article', 'alias_keys', 'resolved_article', 'pageviews', 'dictionary_frequency', 'weight', 'wikidata_qid', 'is_disambiguated', 'sitelinks_count', 'qrank_score', 'median_monthly_views', 'subtlex_zipf', 'salience_score', 'prior_share', 'popularity_source', 'popularity_fetched_at'])]
 class AcceptedAnswer extends Model
 {
     /** @use HasFactory<AcceptedAnswerFactory> */
@@ -35,6 +40,13 @@ class AcceptedAnswer extends Model
             'pageviews' => 'integer',
             'dictionary_frequency' => 'float',
             'weight' => 'float',
+            'is_disambiguated' => 'boolean',
+            'sitelinks_count' => 'integer',
+            'qrank_score' => 'integer',
+            'median_monthly_views' => 'integer',
+            'subtlex_zipf' => 'float',
+            'salience_score' => 'float',
+            'prior_share' => 'float',
             'popularity_fetched_at' => 'datetime',
         ];
     }

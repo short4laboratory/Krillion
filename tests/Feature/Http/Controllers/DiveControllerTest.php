@@ -42,6 +42,46 @@ describe('store', function () {
         expect(Dive::sole()->question_ids)->toEqualCanonicalizing($active->pluck('id')->all());
     });
 
+    it('asks every question in the bank once before repeating any', function () {
+        $bank = createQuestionBank(21);
+
+        $asked = collect(range(1, 3))->flatMap(function (): array {
+            $this->post(route('dives.store'));
+
+            return Dive::query()->latest('id')->first()->question_ids;
+        });
+
+        expect($asked->unique())->toHaveCount(21)
+            ->and($asked->sort()->values()->all())->toBe($bank->pluck('id')->sort()->values()->all());
+    });
+
+    it('tops up the last questions of a round and starts the next round from the rest', function () {
+        $bank = createQuestionBank(10)->pluck('id');
+
+        [$first, $second, $third] = collect(range(1, 3))->map(function (): array {
+            $this->post(route('dives.store'));
+
+            return Dive::query()->latest('id')->first()->question_ids;
+        })->all();
+
+        $leftovers = $bank->diff($first);
+        $topUps = collect($second)->diff($leftovers);
+
+        expect($second)->toContain(...$leftovers->all())
+            ->and(array_unique($second))->toHaveCount(Dive::QUESTIONS_PER_DIVE)
+            ->and($third)->toContain(...$bank->diff($topUps)->all());
+    });
+
+    it('starts a fresh round for a new session', function () {
+        createQuestionBank(14);
+        $this->post(route('dives.store'));
+
+        $this->flushSession();
+        $this->post(route('dives.store'));
+
+        expect(session(Dive::SEEN_QUESTIONS_SESSION_KEY))->toHaveCount(Dive::QUESTIONS_PER_DIVE);
+    });
+
     it('names the diver Anonymous Krill when no name is given', function () {
         createQuestionBank();
 
@@ -171,5 +211,18 @@ describe('show', function () {
             ->assertOk()
             ->assertSee('“Banana”', escape: false)
             ->assertSee('4,739 encyclopedia articles pair it with this question');
+    });
+
+    it('describes answers from before monthly views by their 60-day views', function () {
+        $questions = createQuestionBank();
+        $dive = createDiveFor($questions);
+        $dive->update(['total_score' => 70, 'completed_at' => now()]);
+        foreach ($questions as $position => $question) {
+            DiveAnswer::factory()->for($dive)->for($question)->answering('Vanilla')
+                ->create(['position' => $position, 'points' => 10, 'pageviews' => 250_000, 'monthly_views' => null, 'prior_divers' => 2]);
+        }
+
+        $this->get(route('dives.show', $dive))
+            ->assertSee('Looked up 250K times on Wikipedia in the last 60 days, and 2 divers said it before you.');
     });
 });

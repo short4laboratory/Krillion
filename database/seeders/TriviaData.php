@@ -286,4 +286,179 @@ final class TriviaData
         'The Devil' => [], 'The Tower' => [], 'The Star' => [], 'The Moon' => [], 'The Sun' => [], 'Judgement' => ['judgment'],
         'The World' => [],
     ];
+
+    /**
+     * Instruments of the symphony orchestra, including occasional and baroque ones.
+     *
+     * @var array<string, array{0: string|null, 1: list<string>}>
+     */
+    public const array ORCHESTRA_INSTRUMENTS = [
+        'Violin' => [null, ['fiddle']], 'Viola' => [null, []], 'Cello' => [null, ['violoncello']],
+        'Double bass' => [null, ['contrabass', 'upright bass', 'bass']], 'Harp' => [null, []], 'Flute' => [null, []], 'Piccolo' => [null, []],
+        'Oboe' => [null, []], 'Cor anglais' => [null, ['english horn']], 'Clarinet' => [null, []], 'Bass clarinet' => [null, []],
+        'Bassoon' => [null, []], 'Contrabassoon' => [null, ['double bassoon']], 'French horn' => [null, ['horn']], 'Trumpet' => [null, []],
+        'Trombone' => [null, []], 'Bass trombone' => [null, []], 'Tuba' => [null, []], 'Timpani' => [null, ['kettle drum', 'kettledrum']],
+        'Snare drum' => [null, ['snare']], 'Bass drum' => [null, []], 'Cymbals' => ['Cymbal', ['cymbal', 'crash cymbals']],
+        'Triangle' => ['Triangle (musical instrument)', []], 'Xylophone' => [null, []], 'Glockenspiel' => [null, []],
+        'Celesta' => [null, []], 'Piano' => [null, []], 'Tubular bells' => [null, ['chimes']], 'Marimba' => [null, []],
+        'Vibraphone' => [null, ['vibes']], 'Gong' => [null, ['tam-tam']], 'Castanets' => [null, []], 'Tambourine' => [null, []],
+        'Wood block' => ['Woodblock (instrument)', ['woodblock']], 'Harpsichord' => [null, []], 'Organ' => ['Pipe organ', ['pipe organ']],
+        'Saxophone' => [null, ['sax', 'alto sax', 'alto saxophone']], 'Cornet' => [null, []], 'Euphonium' => [null, []],
+        'Wagner tuba' => [null, []], 'Piccolo trumpet' => [null, []], 'Alto flute' => [null, []], 'Bass flute' => [null, []],
+        'Oboe d\'amore' => [null, []], 'Heckelphone' => [null, []], 'Contrabass clarinet' => [null, []], 'Basset horn' => [null, []],
+        'Flugelhorn' => [null, []], 'Sleigh bells' => [null, []], 'Whip' => ['Slapstick (instrument)', ['slapstick']],
+        'Ratchet' => ['Ratchet (instrument)', []], 'Wind machine' => [null, []], 'Crotales' => [null, []], 'Cowbell' => [null, []],
+        'Mandolin' => [null, []], 'Guitar' => [null, ['classical guitar']], 'Ondes Martenot' => [null, []], 'Thunder sheet' => [null, []],
+        'Tom-tom' => ['Tom-tom drum', ['tom tom']], 'Temple block' => [null, ['temple blocks']], 'Claves' => [null, []],
+        'Maracas' => [null, []], 'Recorder' => ['Recorder (musical instrument)', []], 'Lute' => [null, []], 'Theorbo' => [null, []],
+    ];
+
+    /**
+     * Gemstones, precious and semi-precious, including organic gems.
+     *
+     * @var array<string, array{0: string|null, 1: list<string>}>
+     */
+    public const array GEMSTONES = [
+        'Diamond' => [null, []], 'Ruby' => [null, []], 'Sapphire' => [null, []], 'Emerald' => [null, []], 'Amethyst' => [null, []],
+        'Topaz' => [null, []], 'Opal' => [null, []], 'Garnet' => [null, []], 'Aquamarine' => ['Aquamarine (gem)', []],
+        'Peridot' => [null, []], 'Tourmaline' => [null, []], 'Jade' => [null, []], 'Turquoise' => [null, []], 'Onyx' => [null, []],
+        'Pearl' => [null, []], 'Citrine' => ['Citrine (quartz)', []], 'Lapis lazuli' => [null, ['lapis']], 'Moonstone' => ['Moonstone (gemstone)', []],
+        'Tanzanite' => [null, []], 'Alexandrite' => [null, []], 'Spinel' => [null, []], 'Zircon' => [null, []], 'Morganite' => [null, []],
+        'Jasper' => [null, []], 'Agate' => [null, []], 'Malachite' => [null, []], 'Obsidian' => [null, []], 'Amber' => [null, []],
+        'Coral' => ['Precious coral', ['red coral']], 'Beryl' => [null, []], 'Chrysoberyl' => [null, ['cat\'s eye']], 'Iolite' => ['Cordierite', ['cordierite']],
+        'Kunzite' => [null, []], 'Tiger\'s eye' => [null, ['tigers eye', 'tiger eye']], 'Carnelian' => [null, []],
+        'Bloodstone' => ['Heliotrope (mineral)', ['heliotrope']], 'Labradorite' => [null, []], 'Sunstone' => [null, []],
+        'Rhodochrosite' => [null, []], 'Sodalite' => [null, []], 'Chalcedony' => [null, []], 'Hematite' => [null, ['haematite']],
+        'Quartz' => [null, []], 'Rose quartz' => [null, []], 'Smoky quartz' => [null, []], 'Titanite' => [null, ['sphene']],
+        'Larimar' => [null, []], 'Fluorite' => [null, []], 'Benitoite' => [null, []], 'Painite' => [null, []],
+        'Red beryl' => [null, ['bixbite']], 'Jet' => ['Jet (lignite)', []], 'Ammolite' => [null, []], 'Tsavorite' => ['Grossular', ['grossular']],
+        'Demantoid' => ['Andradite', ['andradite']], 'Chrysoprase' => [null, []], 'Aventurine' => [null, []], 'Amazonite' => [null, []],
+        'Charoite' => [null, []], 'Danburite' => [null, []], 'Prehnite' => [null, []], 'Apatite' => [null, []], 'Kyanite' => [null, []],
+        'Andalusite' => [null, []], 'Taaffeite' => [null, []], 'Grandidierite' => [null, []], 'Moissanite' => [null, []],
+        'Chrysocolla' => [null, []], 'Heliodor' => [null, ['golden beryl']],
+    ];
+
+    /**
+     * Dance styles: ballroom, Latin, folk, classical and street.
+     *
+     * @var array<string, array{0: string|null, 1: list<string>}>
+     */
+    public const array DANCES = [
+        'Waltz' => [null, []], 'Tango' => [null, ['argentine tango']], 'Salsa' => [null, []], 'Flamenco' => [null, []], 'Ballet' => [null, []],
+        'Hip-hop dance' => [null, ['hip hop', 'hiphop']], 'Breakdancing' => [null, ['breaking', 'b-boying', 'breakdance']],
+        'Foxtrot' => [null, []], 'Quickstep' => [null, []], 'Cha-cha-cha' => [null, ['cha cha', 'cha-cha']], 'Rumba' => [null, []],
+        'Samba' => [null, []], 'Paso doble' => [null, []], 'Jive' => [null, []], 'Swing' => [null, ['swing dance']],
+        'Lindy Hop' => [null, []], 'Charleston' => [null, []], 'Tap dance' => [null, ['tap', 'tap dancing']],
+        'Jazz dance' => [null, ['jazz']], 'Contemporary dance' => [null, ['contemporary']], 'Modern dance' => [null, []],
+        'Bachata' => [null, []], 'Merengue' => [null, []], 'Polka' => [null, []], 'Mazurka' => [null, []],
+        'Cancan' => ['Can-can', ['can-can', 'can can']], 'Hula' => [null, []], 'Bollywood dance' => ['Bollywood', ['bollywood']],
+        'Kathak' => [null, []], 'Bharatanatyam' => [null, ['bharata natyam']], 'Belly dance' => [null, ['belly dancing', 'raqs sharqi']],
+        'Irish dance' => [null, ['irish step dancing', 'step dance', 'riverdance']], 'Morris dance' => [null, ['morris dancing']],
+        'Capoeira' => [null, []], 'Kizomba' => [null, []], 'Cumbia' => [null, []], 'Krumping' => [null, ['krump']],
+        'Voguing' => ['Vogue (dance)', ['vogue']], 'Twerking' => [null, ['twerk']], 'Haka' => [null, []],
+        'Square dance' => [null, ['square dancing']], 'Line dance' => [null, ['line dancing']], 'Ballroom dance' => [null, ['ballroom']],
+        'Popping' => [null, []], 'Locking' => ['Locking (dance)', []], 'Bolero' => [null, []], 'Lambada' => [null, []],
+        'Macarena' => [null, []], 'Polonaise' => [null, []], 'Minuet' => [null, []], 'Gavotte' => [null, []], 'Quadrille' => [null, []],
+        'Reel' => ['Reel (dance)', []], 'Jig' => [null, []], 'Highland dance' => [null, ['highland dancing', 'highland fling']],
+        'Clogging' => [null, ['clog dancing']], 'Butoh' => [null, []], 'Odissi' => [null, []], 'Kuchipudi' => [null, []],
+        'Bhangra' => ['Bhangra (dance)', []], 'Garba' => ['Garba (dance)', []], 'Lion dance' => [null, []], 'Dragon dance' => [null, []],
+        'Hora' => ['Hora (dance)', []], 'Sirtaki' => [null, ['zorba']], 'Hopak' => [null, ['gopak']], 'Csárdás' => [null, ['csardas']],
+        'Sardana' => [null, []], 'Sevillanas' => [null, []], 'Pole dance' => [null, ['pole dancing']], 'Twist' => ['Twist (dance)', []],
+        'Mambo' => ['Mambo (dance)', []], 'Tinikling' => [null, []], 'Dabke' => [null, ['dabka']], 'Shuffle' => ['Melbourne Shuffle', ['melbourne shuffle']],
+    ];
+
+    /**
+     * Famous painters from around the world. Surnames and common names count.
+     *
+     * @var array<string, array{0: string|null, 1: list<string>}>
+     */
+    public const array PAINTERS = [
+        'Leonardo da Vinci' => [null, ['leonardo', 'da vinci']], 'Michelangelo' => [null, []], 'Raphael' => [null, []],
+        'Vincent van Gogh' => [null, ['van gogh']], 'Pablo Picasso' => [null, ['picasso']], 'Claude Monet' => [null, ['monet']],
+        'Rembrandt' => [null, ['rembrandt van rijn']], 'Johannes Vermeer' => [null, ['vermeer']], 'Salvador Dalí' => [null, ['dali']],
+        'Frida Kahlo' => [null, ['kahlo', 'frida']], 'Gustav Klimt' => [null, ['klimt']], 'Edvard Munch' => [null, ['munch']],
+        'Pierre-Auguste Renoir' => [null, ['renoir']], 'Edgar Degas' => [null, ['degas']], 'Paul Cézanne' => [null, ['cezanne']],
+        'Henri Matisse' => [null, ['matisse']], 'Édouard Manet' => [null, ['manet']], 'Paul Gauguin' => [null, ['gauguin']],
+        'Andy Warhol' => [null, ['warhol']], 'Jackson Pollock' => [null, ['pollock']], 'Sandro Botticelli' => [null, ['botticelli']],
+        'Caravaggio' => [null, []], 'Titian' => [null, []], 'Francisco Goya' => [null, ['goya']], 'Diego Velázquez' => [null, ['velazquez']],
+        'El Greco' => [null, []], 'J. M. W. Turner' => [null, ['turner', 'william turner', 'jmw turner']], 'John Constable' => [null, ['constable']],
+        'Hokusai' => [null, ['katsushika hokusai']], 'René Magritte' => [null, ['magritte']], 'Wassily Kandinsky' => [null, ['kandinsky']],
+        'Piet Mondrian' => [null, ['mondrian']], 'Joan Miró' => [null, ['miro']], 'Marc Chagall' => [null, ['chagall']],
+        'Paul Klee' => [null, ['klee']], 'Mark Rothko' => [null, ['rothko']], 'Edward Hopper' => [null, ['hopper']],
+        'Georgia O\'Keeffe' => [null, ['okeeffe']], 'Jean-Michel Basquiat' => [null, ['basquiat']], 'Georges Seurat' => [null, ['seurat']],
+        'Henri de Toulouse-Lautrec' => [null, ['toulouse-lautrec', 'lautrec']], 'Hieronymus Bosch' => [null, ['bosch']],
+        'Pieter Bruegel the Elder' => [null, ['bruegel', 'brueghel', 'pieter bruegel']], 'Albrecht Dürer' => [null, ['durer']],
+        'Jan van Eyck' => [null, ['van eyck']], 'Peter Paul Rubens' => [null, ['rubens']], 'Frans Hals' => [null, ['hals']],
+        'Eugène Delacroix' => [null, ['delacroix']], 'Gustave Courbet' => [null, ['courbet']],
+        'Jean-Auguste-Dominique Ingres' => [null, ['ingres']], 'Jacques-Louis David' => [null, []], 'David Hockney' => [null, ['hockney']],
+        'Francis Bacon' => ['Francis Bacon (artist)', []], 'Lucian Freud' => [null, []], 'Egon Schiele' => [null, ['schiele']],
+        'Amedeo Modigliani' => [null, ['modigliani']], 'Camille Pissarro' => [null, ['pissarro']], 'Alfred Sisley' => [null, ['sisley']],
+        'Berthe Morisot' => [null, ['morisot']], 'Mary Cassatt' => [null, ['cassatt']], 'James McNeill Whistler' => [null, ['whistler']],
+        'John Singer Sargent' => [null, ['sargent']], 'Diego Rivera' => [null, []], 'Yayoi Kusama' => [null, ['kusama']],
+        'Keith Haring' => [null, ['haring']], 'Roy Lichtenstein' => [null, []], 'Hiroshige' => [null, ['utagawa hiroshige']],
+        'Caspar David Friedrich' => [null, []], 'Hans Holbein the Younger' => [null, ['holbein']], 'Giotto' => [null, []],
+        'Fra Angelico' => [null, []], 'Tintoretto' => [null, []], 'Canaletto' => [null, []], 'Banksy' => [null, []], 'Bob Ross' => [null, []],
+        'Artemisia Gentileschi' => [null, ['gentileschi', 'artemisia']], 'Kazimir Malevich' => [null, ['malevich']],
+        'Gerhard Richter' => [null, []], 'Willem de Kooning' => [null, ['de kooning']], 'Thomas Gainsborough' => [null, ['gainsborough']],
+        'William Blake' => [null, []], 'Joaquín Sorolla' => [null, ['sorolla']], 'Tamara de Lempicka' => [null, ['lempicka']],
+        'Hilma af Klint' => [null, ['af klint']], 'Qi Baishi' => [null, []], 'Xu Beihong' => [null, []], 'Raja Ravi Varma' => [null, ['ravi varma']],
+        'Amrita Sher-Gil' => [null, []], 'Ilya Repin' => [null, ['repin']], 'Ivan Aivazovsky' => [null, ['aivazovsky']],
+        'Andrew Wyeth' => [null, ['wyeth']], 'Norman Rockwell' => [null, ['rockwell']],
+    ];
+
+    /**
+     * Creatures from myth, legend and folklore around the world.
+     *
+     * @var array<string, array{0: string|null, 1: list<string>}>
+     */
+    public const array MYTHICAL_CREATURES = [
+        'Dragon' => [null, []], 'Unicorn' => [null, []], 'Phoenix' => [null, []], 'Griffin' => [null, ['gryphon', 'griffon']],
+        'Centaur' => [null, []], 'Minotaur' => [null, []], 'Mermaid' => [null, ['merman', 'merfolk']], 'Kraken' => [null, []],
+        'Hydra' => ['Lernaean Hydra', []], 'Pegasus' => [null, []], 'Sphinx' => [null, []], 'Chimera' => [null, []], 'Basilisk' => [null, []],
+        'Cyclops' => [null, []], 'Medusa' => [null, []], 'Harpy' => [null, []], 'Siren' => [null, []], 'Kitsune' => [null, []],
+        'Kappa' => ['Kappa (folklore)', []], 'Tengu' => [null, []], 'Yeti' => [null, ['abominable snowman']], 'Bigfoot' => [null, ['sasquatch']],
+        'Chupacabra' => [null, []], 'Loch Ness Monster' => [null, ['nessie']], 'Banshee' => [null, []], 'Leprechaun' => [null, []],
+        'Troll' => [null, []], 'Goblin' => [null, []], 'Elf' => [null, []], 'Dwarf' => ['Dwarf (folklore)', []],
+        'Fairy' => [null, ['faerie', 'fae']], 'Vampire' => [null, []], 'Werewolf' => [null, ['lycanthrope']], 'Golem' => [null, []],
+        'Genie' => ['Jinn', ['djinn', 'jinn']], 'Wendigo' => [null, []], 'Thunderbird' => ['Thunderbird (mythology)', []],
+        'Qilin' => [null, ['kirin']], 'Naga' => ['Nāga', []], 'Garuda' => [null, []], 'Roc' => ['Roc (mythology)', []],
+        'Manticore' => [null, []], 'Cerberus' => [null, []], 'Selkie' => [null, []], 'Kelpie' => [null, []], 'Leviathan' => [null, []],
+        'Behemoth' => [null, []], 'Gorgon' => [null, []], 'Satyr' => [null, ['faun']], 'Nymph' => [null, []], 'Ogre' => [null, []],
+        'Gnome' => [null, []], 'Hobgoblin' => [null, []], 'Bunyip' => [null, []], 'Taniwha' => [null, []], 'Valkyrie' => [null, []],
+        'Pixie' => [null, []], 'Imp' => [null, []], 'Gargoyle' => [null, []], 'Wyvern' => [null, []], 'Sea serpent' => [null, []],
+        'Mothman' => [null, []], 'Jackalope' => [null, []], 'Oni' => [null, []], 'Yōkai' => [null, ['yokai']], 'Zombie' => [null, []],
+        'Ghoul' => [null, []], 'Succubus' => [null, []], 'Fenrir' => [null, []], 'Jörmungandr' => [null, ['jormungandr', 'midgard serpent']],
+        'Sleipnir' => [null, []], 'Ammit' => [null, []], 'Bakunawa' => [null, []], 'Aswang' => [null, []], 'Rakshasa' => [null, []],
+        'Simurgh' => [null, []], 'Lamassu' => [null, []], 'Tikbalang' => [null, []], 'Nian' => [null, []], 'Hippogriff' => [null, []],
+        'Scylla' => [null, []], 'Charybdis' => [null, []], 'Typhon' => [null, []],
+    ];
+
+    /**
+     * Trees, by their common names.
+     *
+     * @var array<string, array{0: string|null, 1: list<string>}>
+     */
+    public const array TREES = [
+        'Oak' => [null, []], 'Maple' => [null, []], 'Birch' => [null, ['silver birch']], 'Pine' => [null, []], 'Spruce' => [null, []],
+        'Fir' => [null, []], 'Douglas fir' => [null, []], 'Cedar' => ['Cedrus', []], 'Willow' => [null, ['weeping willow']],
+        'Ash' => ['Fraxinus', []], 'Beech' => [null, []], 'Elm' => [null, []], 'Poplar' => ['Populus', []], 'Cypress' => [null, []],
+        'Redwood' => ['Sequoioideae', ['sequoia', 'coast redwood', 'giant sequoia']], 'Yew' => ['Taxus', []], 'Holly' => [null, []],
+        'Hawthorn' => ['Crataegus', []], 'Hazel' => [null, []], 'Chestnut' => [null, []],
+        'Horse chestnut' => ['Aesculus hippocastanum', ['conker tree']], 'Walnut' => [null, []], 'Sycamore' => ['Acer pseudoplatanus', []],
+        'Plane tree' => ['Platanus', ['plane', 'london plane']], 'Lime' => ['Tilia', ['linden', 'basswood', 'lime tree']], 'Larch' => [null, []],
+        'Hemlock' => ['Tsuga', []], 'Juniper' => [null, []], 'Magnolia' => [null, []], 'Cherry' => [null, ['cherry tree', 'cherry blossom', 'sakura']],
+        'Apple' => [null, ['apple tree']], 'Pear' => [null, []], 'Plum' => [null, []], 'Olive' => [null, []], 'Fig' => [null, []],
+        'Palm' => ['Arecaceae', ['palm tree']], 'Coconut palm' => ['Coconut', ['coconut tree']], 'Date palm' => [null, []],
+        'Baobab' => ['Adansonia', []], 'Eucalyptus' => [null, ['gum tree']], 'Acacia' => [null, ['wattle']], 'Banyan' => [null, []],
+        'Mahogany' => [null, []], 'Teak' => [null, []], 'Ebony' => [null, []], 'Rosewood' => [null, []], 'Sandalwood' => [null, []],
+        'Ginkgo' => ['Ginkgo biloba', ['maidenhair tree', 'gingko']], 'Rowan' => ['Sorbus aucuparia', ['mountain ash']], 'Alder' => [null, []],
+        'Aspen' => [null, []], 'Cottonwood' => ['Populus sect. Aigeiros', []], 'Hickory' => [null, []], 'Dogwood' => ['Cornus', []], 'Sassafras' => [null, []],
+        'Tulip tree' => ['Liriodendron', ['tulip poplar']], 'Joshua tree' => [null, []], 'Dragon blood tree' => ['Dracaena cinnabari', ['dragon tree']],
+        'Monkey puzzle' => ['Araucaria araucana', ['monkey puzzle tree']], 'Bristlecone pine' => [null, []], 'Cork oak' => [null, []],
+        'Kapok' => ['Ceiba pentandra', ['ceiba']], 'Neem' => ['Azadirachta indica', []], 'Jacaranda' => [null, []],
+        'Rubber tree' => ['Hevea brasiliensis', []], 'Mangrove' => [null, []], 'Wollemi pine' => [null, []], 'Hornbeam' => [null, []],
+        'Box' => ['Buxus', ['boxwood']], 'Elder' => ['Sambucus', ['elderberry', 'elderflower']], 'Blackthorn' => ['Prunus spinosa', ['sloe']],
+        'Cacao' => ['Theobroma cacao', ['cocoa tree']], 'Kauri' => ['Agathis australis', []], 'Pōhutukawa' => [null, ['pohutukawa']],
+        'Cinnamon' => ['Cinnamomum verum', []],
+    ];
 }

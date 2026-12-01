@@ -15,9 +15,10 @@ use Illuminate\Support\Str;
  * makes answers less valuable as more people give them.
  *
  * `answer` is exactly what was typed; `acceptedAnswer` is the answer-key entry it counted as.
- * Answers from before answer keys existed have `encyclopedia_hits` instead of `pageviews`.
+ * `monthly_views` is the median monthly Wikipedia views of the answer's article when it was given. Older answers
+ * have 60-day `pageviews` instead, and answers from before answer keys existed have `encyclopedia_hits`.
  */
-#[Fillable(['dive_id', 'question_id', 'accepted_answer_id', 'position', 'answer', 'answer_key', 'points', 'pageviews', 'encyclopedia_hits', 'prior_divers', 'fish_class', 'timed_out'])]
+#[Fillable(['dive_id', 'question_id', 'accepted_answer_id', 'position', 'answer', 'answer_key', 'points', 'pageviews', 'monthly_views', 'encyclopedia_hits', 'prior_divers', 'fish_class', 'timed_out'])]
 class DiveAnswer extends Model
 {
     /** @use HasFactory<DiveAnswerFactory> */
@@ -34,6 +35,7 @@ class DiveAnswer extends Model
             'position' => 'integer',
             'points' => 'integer',
             'pageviews' => 'integer',
+            'monthly_views' => 'integer',
             'encyclopedia_hits' => 'integer',
             'prior_divers' => 'integer',
             'fish_class' => FishClass::class,
@@ -81,6 +83,10 @@ class DiveAnswer extends Model
             1 => '1 diver said it before you',
             default => number_format($this->prior_divers).' divers said it before you',
         };
+
+        if ($this->monthly_views !== null) {
+            return 'Read about '.self::compactNumber($this->monthly_views)." times a month on Wikipedia, and {$divers}.";
+        }
 
         if ($this->pageviews === null && $this->encyclopedia_hits !== null) {
             return number_format($this->encyclopedia_hits)." encyclopedia articles pair it with this question, and {$divers}.";

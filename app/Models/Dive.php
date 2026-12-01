@@ -36,6 +36,11 @@ class Dive extends Model
     public const string SESSION_KEY = 'krillion.dives';
 
     /**
+     * Session key holding the questions this browser has been asked in the current round through the bank.
+     */
+    public const string SEEN_QUESTIONS_SESSION_KEY = 'krillion.seen-questions';
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>

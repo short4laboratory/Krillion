@@ -4,6 +4,7 @@ use App\Enums\FishClass;
 use App\Models\AcceptedAnswer;
 use App\Models\Dive;
 use App\Models\DiveAnswer;
+use App\Services\AnswerScorer;
 
 beforeEach(function () {
     $this->questions = createQuestionBank();
@@ -27,7 +28,7 @@ it('scores the most looked-up answer the minimum 10 points as a Schooler', funct
         ->and($this->dive->fresh()->total_score)->toBe(10);
 });
 
-it('awards full points as a Snailfish for an answer a hundred times rarer than the favourite', function () {
+it('awards full points as a Snailfish for the rarest answer on the key', function () {
     $this->post(route('dives.answers.store', $this->dive), ['answer' => 'Liechtenstein']);
 
     expect(DiveAnswer::sole())
@@ -41,7 +42,7 @@ it('awards fewer points for an answer once other divers have given it', function
 
     $this->post(route('dives.answers.store', $this->dive), ['answer' => 'Liechtenstein']);
 
-    // 2.5 imaginary divers from Wikipedia plus 3 real ones: 45x rarer than the favourite instead of 100x.
+    // 1.8 imaginary divers from the prior plus 3 real ones (at half strength while the question warms up).
     expect($this->dive->answers()->sole())
         ->points->toBe(90)
         ->prior_divers->toBe(3);
@@ -53,8 +54,25 @@ it('counts an alias or variant spelling as the answer it stands for', function (
     expect($this->dive->answers()->sole())
         ->acceptedAnswer->label->toBe('Bosnia and Herzegovina')
         ->answer_key->toBe('bosniaandherzegovina')
-        ->points->toBe(70);
+        ->points->toBe(50);
 })->with(['Bosnia', 'BOSNIA & HERZEGOVINA', 'bosnia and herzegovina!']);
+
+it('gives the first diver to find an answer its full rarity, and later divers less', function () {
+    $this->post(route('dives.answers.store', $this->dive), ['answer' => 'Liechtenstein']);
+    $secondDive = createDiveFor($this->questions);
+    $this->withSession([Dive::SESSION_KEY => [$secondDive->id]])
+        ->post(route('dives.answers.store', $secondDive), ['answer' => 'Liechtenstein']);
+
+    $first = $this->dive->answers()->sole();
+    $second = $secondDive->answers()->sole();
+    $coldStart = app(AnswerScorer::class)->pointsByKey(app(AnswerScorer::class)->priorSharesByKey($this->questions[0]))['liechtenstein'];
+
+    expect($first)
+        ->points->toBe($coldStart)
+        ->prior_divers->toBe(0)
+        ->and($second->prior_divers)->toBe(1)
+        ->and($second->points)->toBeLessThanOrEqual($first->points);
+});
 
 it('rejects an answer that is not on the answer key', function () {
     $this->post(route('dives.answers.store', $this->dive), ['answer' => 'Chocolate'])
@@ -105,7 +123,7 @@ it('reveals the previous answer and descends to the next question', function () 
         ->assertViewHas('descendFromMeters', 0)
         ->assertSee('“bosnia”', escape: false)
         ->assertSee('Counted as Bosnia and Herzegovina.')
-        ->assertSee('Looked up 25K times on Wikipedia in the last 60 days, and no diver said it before you.')
+        ->assertSee('Read about 12.5K times a month on Wikipedia, and no diver said it before you.')
         ->assertSee('The school\'s favourite answer: Vanilla.', escape: false)
         ->assertSee('data-descend-to=', escape: false)
         ->assertSee('Question 2 of 7')
@@ -159,13 +177,13 @@ it('finishes the dive after the seventh answer and shows the results', function 
         ->and($dive->answers()->count())->toBe(Dive::QUESTIONS_PER_DIVE);
 });
 
-it('scores an answer whose popularity has not been measured as a typical answer', function () {
+it('scores an answer whose popularity has not been measured as a rare one', function () {
     AcceptedAnswer::factory()->for($this->questions[0])->labelled('Mango')->unmeasured()->create();
 
     $this->post(route('dives.answers.store', $this->dive), ['answer' => 'Mango']);
 
     expect(DiveAnswer::sole())
-        ->points->toBeGreaterThan(0)->toBeLessThan(100)
+        ->points->toBeGreaterThanOrEqual(80)
         ->pageviews->toBeNull();
 });
 
@@ -210,7 +228,7 @@ describe('countdown', function () {
         expect(DiveAnswer::sole())
             ->timed_out->toBeFalse()
             ->answer->toBe('Pistachio')
-            ->points->toBe(70);
+            ->points->toBe(60);
     });
 
     it('autocorrects a near miss when time runs out instead of asking', function () {

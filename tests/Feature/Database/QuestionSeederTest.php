@@ -12,7 +12,7 @@ beforeEach(function () {
 it('seeds every question with an answer key', function () {
     $questions = Question::query()->active()->withCount('acceptedAnswers')->get();
 
-    expect($questions)->toHaveCount(28)
+    expect($questions)->toHaveCount(42)
         ->and($questions->every(fn (Question $question): bool => $question->accepted_answers_count >= 12))->toBeTrue();
 });
 
@@ -74,6 +74,26 @@ it('accepts the obvious and the obscure answers, including nicknames', function 
         ['cat-family', 'house cat', 'Domestic cat'],
         ['marsupial', 'Tasmanian tiger', 'Thylacine'],
         ['marsupial', 'Numbat', 'Numbat'],
+        ['dog-breed', 'alsatian', 'German Shepherd'],
+        ['dog-breed', 'Xolo', 'Xoloitzcuintle'],
+        ['shark', 'great white', 'Great white shark'],
+        ['shark', 'Goblin shark', 'Goblin shark'],
+        ['marine-mammal', 'killer whale', 'Orca'],
+        ['marine-mammal', 'sea cow', 'Manatee'],
+        ['sea-invertebrate', 'krill', 'Krill'],
+        ['sea-invertebrate', 'prawns', 'Shrimp'],
+        ['dinosaur', 'T. rex', 'Tyrannosaurus'],
+        ['dinosaur', 'Therizinosaurus', 'Therizinosaurus'],
+        ['tropical-fruit', 'star fruit', 'Starfruit'],
+        ['herb', 'cilantro', 'Coriander'],
+        ['bread', 'pao de queijo', 'Pão de queijo'],
+        ['orchestra-instrument', 'english horn', 'Cor anglais'],
+        ['gemstone', 'tigers eye', 'Tiger\'s eye'],
+        ['dance-style', 'breakdance', 'Breakdancing'],
+        ['painter', 'Van Gogh', 'Vincent van Gogh'],
+        ['painter', 'dali', 'Salvador Dalí'],
+        ['mythical-creature', 'nessie', 'Loch Ness Monster'],
+        ['tree', 'linden', 'Lime'],
     ];
 
     $mismatches = collect($cases)->reject(fn (array $case): bool => matchOnKey($case[0], $case[1]) === $case[2]);
@@ -95,6 +115,13 @@ it('rejects answers that are not on the key', function () {
         ['farm-animal', 'Lion'],
         ['cat-family', 'Hyena'],
         ['marsupial', 'Panda'],
+        ['shark', 'Stingray'],
+        ['marine-mammal', 'Shark'],
+        ['sea-invertebrate', 'Seahorse'],
+        ['dinosaur', 'Pterodactyl'],
+        ['tropical-fruit', 'Strawberry'],
+        ['mythical-creature', 'Panda'],
+        ['tree', 'Rose'],
     ];
 
     $accepted = collect($cases)->filter(fn (array $case): bool => matchOnKey($case[0], $case[1]) !== null);
@@ -106,6 +133,20 @@ function matchOnKey(string $slug, string $typed): ?string
 {
     return app(AnswerMatcher::class)->match(Question::query()->where('slug', $slug)->sole(), $typed)?->label;
 }
+
+it('marks an answer for re-measuring when its article changes', function () {
+    $matzo = AcceptedAnswer::query()->where('label', 'Matzo')->sole();
+    $matzo->update(['article' => 'Matzo (old title)', 'popularity_fetched_at' => now()]);
+    $cheddar = AcceptedAnswer::query()->where('label', 'Cheddar')->sole();
+    $cheddar->update(['popularity_fetched_at' => now()]);
+
+    $this->seed(QuestionSeeder::class);
+
+    expect($matzo->fresh())
+        ->article->toBe('Matzah')
+        ->popularity_fetched_at->toBeNull()
+        ->and($cheddar->fresh()->popularity_fetched_at)->not->toBeNull();
+});
 
 it('retires questions that are no longer in the bank', function () {
     $old = Question::factory()->create(['slug' => 'ice-cream-flavor']);

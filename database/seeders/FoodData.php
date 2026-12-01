@@ -146,4 +146,80 @@ final class FoodData
         'Onion powder' => [null, []], 'Chipotle' => [null, []], 'Wasabi' => [null, []], 'Horseradish' => [null, []],
         'White pepper' => [null, []], 'Amchur' => [null, ['mango powder', 'amchoor']], 'Tamarind' => [null, []], 'Old Bay' => ['Old Bay Seasoning', []],
     ];
+
+    /**
+     * Fruits grown in the tropics and subtropics.
+     *
+     * @var array<string, array{0: string|null, 1: list<string>}>
+     */
+    public const array TROPICAL_FRUITS = [
+        'Mango' => [null, ['mangoes']], 'Banana' => [null, []], 'Pineapple' => [null, []], 'Papaya' => [null, ['pawpaw', 'papaw']],
+        'Coconut' => [null, []], 'Passion fruit' => [null, ['passionfruit', 'maracuja']], 'Guava' => [null, []], 'Lychee' => [null, ['litchi']],
+        'Rambutan' => [null, []], 'Durian' => [null, []], 'Jackfruit' => [null, []], 'Dragon fruit' => ['Pitaya', ['pitaya', 'pitahaya']],
+        'Mangosteen' => [null, []], 'Starfruit' => ['Carambola', ['carambola', 'star fruit']], 'Longan' => [null, []],
+        'Soursop' => [null, ['guanabana', 'graviola']], 'Cherimoya' => [null, []], 'Custard apple' => ['Annona reticulata', []],
+        'Sugar apple' => ['Annona squamosa', ['sweetsop']], 'Atemoya' => [null, []], 'Tamarind' => [null, []], 'Ackee' => [null, ['akee']],
+        'Breadfruit' => [null, []], 'Plantain' => ['Cooking banana', ['plantains']], 'Kiwano' => [null, ['horned melon']],
+        'Acerola' => ['Malpighia emarginata', ['barbados cherry']], 'Jabuticaba' => [null, []], 'Sapodilla' => [null, ['chikoo', 'chico']],
+        'Salak' => [null, ['snake fruit']], 'Langsat' => [null, ['lanzones', 'duku']], 'Pomelo' => [null, ['pummelo']],
+        'Feijoa' => [null, ['pineapple guava']], 'Mamey sapote' => [null, ['mamey']], 'Black sapote' => [null, []],
+        'Cupuaçu' => [null, ['cupuacu']], 'Açaí' => ['Açaí palm', ['acai', 'acai berry']], 'Pitanga' => ['Eugenia uniflora', ['surinam cherry']],
+        'Noni' => ['Morinda citrifolia', []], 'Marang' => [null, []], 'Santol' => [null, []], 'Lucuma' => ['Pouteria lucuma', ['lúcuma']],
+        'Wax apple' => ['Syzygium samarangense', ['rose apple', 'jambu']], 'Calamansi' => [null, ['calamondin']], 'Key lime' => [null, []],
+        'Avocado' => [null, []], 'Bael' => ['Aegle marmelos', ['wood apple']], 'Miracle fruit' => ['Synsepalum dulcificum', ['miracle berry']],
+        'Canistel' => [null, ['egg fruit', 'eggfruit']], 'Abiu' => [null, []], 'Pulasan' => [null, []],
+        'Granadilla' => ['Passiflora ligularis', ['grenadilla', 'sweet granadilla']], 'Cape gooseberry' => ['Physalis peruviana', ['golden berry', 'goldenberry', 'physalis']],
+        'Tamarillo' => [null, ['tree tomato']], 'Lulo' => ['Solanum quitoense', ['naranjilla']], 'Camu camu' => [null, []],
+    ];
+
+    /**
+     * Leafy culinary herbs (seeds, barks and roots are on the spice key).
+     *
+     * @var array<string, array{0: string|null, 1: list<string>}>
+     */
+    public const array HERBS = [
+        'Basil' => [null, ['sweet basil']], 'Thai basil' => [null, []], 'Holy basil' => ['Ocimum tenuiflorum', ['tulsi']],
+        'Oregano' => [null, []], 'Thyme' => [null, []], 'Rosemary' => [null, []], 'Parsley' => [null, ['flat-leaf parsley', 'curly parsley']],
+        'Coriander' => [null, ['cilantro', 'chinese parsley']], 'Mint' => ['Mentha', []], 'Spearmint' => [null, []], 'Peppermint' => [null, []],
+        'Sage' => ['Salvia officinalis', []], 'Dill' => [null, []], 'Chives' => [null, ['chive']], 'Garlic chives' => [null, ['chinese chives']],
+        'Tarragon' => [null, []], 'Bay leaf' => [null, ['bay', 'bay leaves', 'bay laurel']], 'Marjoram' => [null, []],
+        'Lemongrass' => ['Cymbopogon', ['lemon grass']], 'Lemon balm' => [null, []], 'Lemon verbena' => [null, []], 'Chervil' => [null, []],
+        'Lovage' => [null, []], 'Sorrel' => ['Rumex acetosa', []], 'Savory' => ['Satureja', ['summer savory', 'winter savory']],
+        'Fennel' => [null, []], 'Borage' => [null, []], 'Curry leaf' => ['Curry tree', ['curry leaves']],
+        'Kaffir lime leaf' => ['Kaffir lime', ['makrut lime', 'lime leaves', 'kaffir lime']], 'Epazote' => [null, []],
+        'Shiso' => [null, ['perilla']], 'Culantro' => ['Eryngium foetidum', ['sawtooth coriander']], 'Fenugreek' => [null, ['methi']],
+        'Hyssop' => ['Hyssopus officinalis', []], 'Rue' => ['Ruta graveolens', []], 'Angelica' => [null, []], 'Stevia' => [null, []],
+        'Vietnamese coriander' => ['Persicaria odorata', ['rau ram']], 'Mexican oregano' => ['Lippia graveolens', []],
+        'Pandan' => ['Pandanus amaryllifolius', ['pandan leaf', 'screwpine']], 'Lavender' => [null, []], 'Chamomile' => [null, ['camomile']],
+        'Wild garlic' => ['Allium ursinum', ['ramsons', 'bear garlic']], 'Sweet cicely' => [null, []],
+        'Salad burnet' => ['Sanguisorba minor', []], 'Purslane' => ['Portulaca oleracea', []], 'Mugwort' => [null, []],
+        'Watercress' => [null, []],
+    ];
+
+    /**
+     * Breads from around the world, leavened and flat.
+     *
+     * @var array<string, array{0: string|null, 1: list<string>}>
+     */
+    public const array BREADS = [
+        'Baguette' => [null, ['french bread', 'french stick']], 'Ciabatta' => [null, []], 'Focaccia' => [null, []],
+        'Sourdough' => [null, ['sourdough bread']], 'Rye bread' => [null, ['rye']], 'Pumpernickel' => [null, []], 'Brioche' => [null, []],
+        'Challah' => [null, []], 'Naan' => [null, ['nan']], 'Pita' => [null, ['pitta']], 'Tortilla' => [null, []], 'Bagel' => [null, []],
+        'Croissant' => [null, []], 'Chapati' => [null, ['chapatti']], 'Roti' => [null, []], 'Paratha' => [null, ['parotta']],
+        'Injera' => [null, []], 'Lavash' => [null, []], 'Soda bread' => [null, ['irish soda bread']], 'Matzo' => ['Matzah', ['matzah', 'matza']],
+        'Cornbread' => [null, ['corn bread']], 'Pretzel' => [null, []], 'Mantou' => [null, []], 'Melon pan' => [null, ['melonpan']],
+        'Shokupan' => [null, ['milk bread', 'japanese milk bread']], 'Pandesal' => [null, ['pan de sal']], 'Arepa' => [null, []],
+        'Pão de queijo' => [null, ['pao de queijo', 'cheese bread']], 'Bolillo' => [null, []], 'Stollen' => [null, []],
+        'Panettone' => [null, []], 'Pandoro' => [null, []], 'Kaiser roll' => [null, []], 'Bialy' => [null, []],
+        'English muffin' => [null, []], 'Crumpet' => [null, []], 'White bread' => [null, []],
+        'Whole wheat bread' => [null, ['wholemeal', 'wholemeal bread', 'whole grain bread', 'brown bread']],
+        'Multigrain bread' => [null, []], 'Pain de mie' => [null, []], 'Fougasse' => [null, []], 'Bammy' => [null, []],
+        'Damper' => ['Damper (food)', []], 'Puri' => ['Puri (food)', ['poori']], 'Bhatura' => [null, []], 'Kulcha' => [null, []],
+        'Simit' => [null, []], 'Pide' => ['İçli pide', ['turkish bread']], 'Khachapuri' => [null, []], 'Lángos' => [null, ['langos']],
+        'Barmbrack' => [null, []], 'Hardtack' => [null, []], 'Crispbread' => [null, ['knackebrod', 'knäckebröd']],
+        'Rugbrød' => [null, ['rugbrod', 'danish rye bread']], 'Zopf' => [null, []], 'Tsoureki' => [null, []],
+        'Borodinsky bread' => [null, []], 'Sangak' => [null, []], 'Barbari bread' => [null, ['nan-e barbari']],
+        'Garlic bread' => [null, []], 'Banana bread' => [null, []], 'Monkey bread' => [null, []], 'Hot cross bun' => [null, []],
+        'Flatbread' => [null, []], 'Bao' => ['Baozi', ['steamed bun']],
+    ];
 }

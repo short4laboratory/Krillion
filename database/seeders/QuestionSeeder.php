@@ -202,6 +202,90 @@ class QuestionSeeder extends Seeder
                 'suffix' => null,
                 'answers' => AnimalData::MARSUPIALS,
             ],
+            'dog-breed' => [
+                'prompt' => 'Name a dog breed.',
+                'placeholder' => 'Past the Labrador…',
+                'suffix' => '(dog)',
+                'answers' => AnimalData::DOG_BREEDS,
+            ],
+            'shark' => [
+                'prompt' => 'Name a species of shark.',
+                'placeholder' => 'Past the great white…',
+                'suffix' => null,
+                'answers' => AnimalData::SHARKS,
+            ],
+            'marine-mammal' => [
+                'prompt' => 'Name a mammal that lives in the sea.',
+                'placeholder' => 'Past the dolphin…',
+                'suffix' => null,
+                'answers' => AnimalData::MARINE_MAMMALS,
+            ],
+            'sea-invertebrate' => [
+                'prompt' => 'Name a sea creature without a backbone.',
+                'placeholder' => 'Krill counts…',
+                'suffix' => null,
+                'answers' => AnimalData::SEA_INVERTEBRATES,
+            ],
+            'dinosaur' => [
+                'prompt' => 'Name a dinosaur.',
+                'placeholder' => 'Past the T. rex…',
+                'suffix' => null,
+                'answers' => AnimalData::DINOSAURS,
+            ],
+            'tropical-fruit' => [
+                'prompt' => 'Name a tropical fruit.',
+                'placeholder' => 'Past the banana…',
+                'suffix' => '(fruit)',
+                'answers' => FoodData::TROPICAL_FRUITS,
+            ],
+            'herb' => [
+                'prompt' => 'Name a culinary herb.',
+                'placeholder' => 'Past basil and parsley…',
+                'suffix' => null,
+                'answers' => FoodData::HERBS,
+            ],
+            'bread' => [
+                'prompt' => 'Name a type of bread.',
+                'placeholder' => 'Past the baguette…',
+                'suffix' => '(bread)',
+                'answers' => FoodData::BREADS,
+            ],
+            'orchestra-instrument' => [
+                'prompt' => 'Name an instrument you\'d hear in an orchestra.',
+                'placeholder' => 'Past the violin…',
+                'suffix' => null,
+                'answers' => TriviaData::ORCHESTRA_INSTRUMENTS,
+            ],
+            'gemstone' => [
+                'prompt' => 'Name a gemstone.',
+                'placeholder' => 'Past diamonds and rubies…',
+                'suffix' => null,
+                'answers' => TriviaData::GEMSTONES,
+            ],
+            'dance-style' => [
+                'prompt' => 'Name a style of dance.',
+                'placeholder' => 'Past the waltz…',
+                'suffix' => '(dance)',
+                'answers' => TriviaData::DANCES,
+            ],
+            'painter' => [
+                'prompt' => 'Name a famous painter.',
+                'placeholder' => 'Past Picasso…',
+                'suffix' => null,
+                'answers' => TriviaData::PAINTERS,
+            ],
+            'mythical-creature' => [
+                'prompt' => 'Name a mythical creature.',
+                'placeholder' => 'Past the dragon…',
+                'suffix' => '(mythology)',
+                'answers' => TriviaData::MYTHICAL_CREATURES,
+            ],
+            'tree' => [
+                'prompt' => 'Name a type of tree.',
+                'placeholder' => 'Past the oak…',
+                'suffix' => null,
+                'answers' => TriviaData::TREES,
+            ],
         ];
 
         foreach ($questions as $slug => $definition) {
@@ -224,10 +308,15 @@ class QuestionSeeder extends Seeder
                     ->values()
                     ->all();
 
-                AcceptedAnswer::updateOrCreate(
+                $answer = AcceptedAnswer::firstOrNew(
                     ['question_id' => $question->id, 'key' => $key],
-                    ['label' => $label, 'article' => $article, 'alias_keys' => $aliasKeys],
-                );
+                )->fill(['label' => $label, 'article' => $article, 'alias_keys' => $aliasKeys]);
+
+                if ($answer->exists && $answer->isDirty('article')) {
+                    $answer->popularity_fetched_at = null;
+                }
+
+                $answer->save();
             }
 
             $question->acceptedAnswers()->whereNotIn('key', $keys)->delete();
