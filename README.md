@@ -15,7 +15,7 @@ Answers are checked as you type them in: a typo gets *Did you mean "Skull"?* (pr
 
 ## Scoring
 
-Every question has a complete answer key. An answer only scores if it's on the key; nicknames and spellings count ("soccer" → Football, "UPenn" → Penn, "Bosnia" → Bosnia and Herzegovina).
+Every question has a complete answer key. An answer only scores if it's on the key; nicknames and spellings count ("soccer" → Football, "T. rex" → Tyrannosaurus, "Bosnia" → Bosnia and Herzegovina).
 
 A correct answer scores **10 to 100 points, in steps of 10**, by how rarely people would think of it compared with that question's most popular answers:
 
@@ -45,7 +45,7 @@ Within each question every signal is log-scaled and standardized, then blended (
 
 - When an answer's article needed a different name (Turkey → "Domestic turkey"), its spoken frequency counts at 35% weight, since part of the word's everyday use belongs to its other meanings.
 - Answers with no Wikipedia article are usually the most obscure on a curated key, so they join the rare tail instead of being treated as typical.
-- **Other players** take over gradually. The prior counts as 60 imaginary divers spread across the question, and every real answer is added on top. During a question's first 30 answers they count at half strength, so a few testers can't collapse a rare answer. Only *earlier* divers count, so the first person to find a rare answer gets full rarity.
+- **Other players** take over gradually. The prior counts as 60 imaginary divers spread across the question, and every real answer is added on top. During a question's first 30 answers they count at half strength, so a few testers can't collapse a rare answer. Only *earlier* divers count, so the first person to find a rare answer gets full rarity. Every dive counts as a separate diver, including your own earlier dives, so repeating an answer you've given before scores less. A very rare answer can drop a step or two after a single repeat (100 → 80), because one diver is large next to its tiny share of the prior; after that it falls more slowly.
 
 Popularity is measured ahead of time by artisan commands (see below), so nothing is looked up while you play.
 
@@ -130,9 +130,9 @@ Questions and their answer keys live in `database/seeders`:
 |---|---|
 | `QuestionSeeder.php` | The question list: prompt, placeholder, and which answer key to use |
 | `WorldData.php` | Countries and the geography facts the location questions filter by |
-| `TriviaData.php` | Science, culture and language answer keys |
-| `FoodData.php` | Dishes, pasta, cheeses and spices |
-| `AnimalData.php` | Farm, zoo, cat-family and marsupial answer keys |
+| `TriviaData.php` | Science, nature, culture and language answer keys, including trees, gemstones, orchestra instruments, dance styles, painters and mythical creatures |
+| `FoodData.php` | Asian dishes, pasta, cheeses, spices, tropical fruits, herbs and breads |
+| `AnimalData.php` | Farm, zoo, cat-family, marsupial, dog-breed, shark, sea-mammal, sea-invertebrate and dinosaur answer keys |
 
 Each answer is `'Label' => [wikipedia article or null, [aliases]]`. Give an explicit article when the name alone is ambiguous (`'Turkey' => ['Domestic turkey', []]`). A question's `suffix` is tried before the bare label, so `'(constellation)'` makes "Cancer" measure the constellation rather than the disease.
 
