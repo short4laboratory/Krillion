@@ -107,27 +107,6 @@ final class TriviaData
     ];
 
     /**
-     * Plays in the Shakespeare canon (including collaborations).
-     *
-     * @var array<string, list<string>>
-     */
-    public const array SHAKESPEARE_PLAYS = [
-        'Hamlet' => [], 'Macbeth' => [], 'Othello' => [], 'King Lear' => ['lear'], 'Romeo and Juliet' => [],
-        'A Midsummer Night\'s Dream' => ['midsummer nights dream'], 'The Tempest' => [], 'Julius Caesar' => [],
-        'Twelfth Night' => [], 'Much Ado About Nothing' => [], 'The Merchant of Venice' => [],
-        'The Taming of the Shrew' => [], 'As You Like It' => [], 'Richard III' => ['richard the third'],
-        'Henry V' => ['henry the fifth'], 'Antony and Cleopatra' => [], 'The Comedy of Errors' => [],
-        'Titus Andronicus' => [], 'The Winter\'s Tale' => [], 'Coriolanus' => [], 'Cymbeline' => [],
-        'Pericles, Prince of Tyre' => ['pericles'], 'Timon of Athens' => [], 'Troilus and Cressida' => [],
-        'Measure for Measure' => [], 'All\'s Well That Ends Well' => [], 'The Two Gentlemen of Verona' => [],
-        'Love\'s Labour\'s Lost' => ['loves labors lost'], 'The Merry Wives of Windsor' => [], 'Richard II' => ['richard the second'],
-        'King John' => [], 'Henry IV, Part 1' => ['henry iv', 'henry iv part one', 'henry the fourth'],
-        'Henry IV, Part 2' => ['henry iv part two'], 'Henry VI, Part 1' => ['henry vi', 'henry vi part one'],
-        'Henry VI, Part 2' => ['henry vi part two'], 'Henry VI, Part 3' => ['henry vi part three'],
-        'Henry VIII' => ['henry the eighth'], 'The Two Noble Kinsmen' => [], 'Edward III' => [],
-    ];
-
-    /**
      * The 24 letters of the Greek alphabet => [Wikipedia article or null, aliases].
      *
      * @var array<string, array{0: string|null, 1: list<string>}>
@@ -233,17 +212,6 @@ final class TriviaData
         'Wall cloud' => [null, []], 'Funnel cloud' => [null, []], 'Pileus' => ['Pileus (meteorology)', ['cap cloud']],
         'Contrail' => [null, ['vapour trail', 'vapor trail']], 'Fog' => [null, ['mist']], 'Pyrocumulus' => [null, ['flammagenitus', 'fire cloud']],
         'Fluctus' => ['Kelvin–Helmholtz instability', ['kelvin helmholtz']],
-    ];
-
-    /**
-     * The twelve animals of the Chinese zodiac.
-     *
-     * @var array<string, list<string>>
-     */
-    public const array CHINESE_ZODIAC = [
-        'Rat' => ['mouse'], 'Ox' => ['cow', 'bull', 'buffalo'], 'Tiger' => [], 'Rabbit' => ['hare'], 'Dragon' => [],
-        'Snake' => [], 'Horse' => [], 'Goat' => ['sheep', 'ram'], 'Monkey' => [], 'Rooster' => ['chicken', 'cock', 'hen'],
-        'Dog' => [], 'Pig' => ['boar'],
     ];
 
     /**
@@ -404,6 +372,29 @@ final class TriviaData
         'Hilma af Klint' => [null, ['af klint']], 'Qi Baishi' => [null, []], 'Xu Beihong' => [null, []], 'Raja Ravi Varma' => [null, ['ravi varma']],
         'Amrita Sher-Gil' => [null, []], 'Ilya Repin' => [null, ['repin']], 'Ivan Aivazovsky' => [null, ['aivazovsky']],
         'Andrew Wyeth' => [null, ['wyeth']], 'Norman Rockwell' => [null, ['rockwell']],
+        'Takashi Murakami' => [null, []], 'Itō Jakuchū' => [null, ['jakuchu', 'ito jakuchu']], 'Sesshū Tōyō' => [null, ['sesshu']],
+        'Kitagawa Utamaro' => [null, ['utamaro']], 'Ogata Kōrin' => [null, ['korin']], 'Tsuguharu Foujita' => [null, ['foujita']],
+        'Zhang Daqian' => [null, []], 'Wu Guanzhong' => [null, []], 'Zao Wou-Ki' => [null, []], 'Fan Kuan' => [null, []],
+        'Gu Kaizhi' => [null, []], 'Bada Shanren' => [null, []], 'Kim Hong-do' => [null, ['danwon']], 'Jeong Seon' => [null, []],
+        'Lee Ufan' => [null, []], 'M. F. Husain' => [null, ['mf husain', 'husain']], 'S. H. Raza' => [null, ['sh raza']],
+        'Jamini Roy' => [null, []], 'Abanindranath Tagore' => [null, []], 'Nandalal Bose' => [null, []], 'Tyeb Mehta' => [null, []],
+        'Affandi' => [null, []], 'Raden Saleh' => [null, []], 'Fernando Amorsolo' => [null, ['amorsolo']], 'Juan Luna' => [null, []],
+        'Kamal-ol-molk' => [null, []], 'Reza Abbasi' => [null, []],
+        'Osman Hamdi Bey' => [null, []], 'Fahrelnissa Zeid' => [null, []], 'Etel Adnan' => [null, []],
+        'Ben Enwonwu' => [null, ['enwonwu']], 'Irma Stern' => [null, []], 'Gerard Sekoto' => [null, ['sekoto']],
+        'William Kentridge' => [null, ['kentridge']], 'Ibrahim El-Salahi' => [null, []], 'Chéri Samba' => [null, ['cheri samba']],
+        'Esther Mahlangu' => [null, []], 'Malangatana Ngwenya' => [null, ['malangatana']], 'Twins Seven Seven' => [null, []],
+        'Julie Mehretu' => [null, ['mehretu']], 'José Clemente Orozco' => [null, ['orozco']], 'David Alfaro Siqueiros' => [null, ['siqueiros']],
+        'Rufino Tamayo' => [null, ['tamayo']], 'Fernando Botero' => [null, ['botero']], 'Remedios Varo' => [null, []],
+        'Leonora Carrington' => [null, []], 'Oswaldo Guayasamín' => [null, ['guayasamin']], 'Tarsila do Amaral' => [null, ['tarsila']],
+        'Candido Portinari' => [null, ['portinari']], 'Joaquín Torres-García' => [null, ['torres garcia']], 'Roberto Matta' => [null, []],
+        'Wifredo Lam' => [null, []], 'Xul Solar' => [null, []], 'Antonio Berni' => [null, []], 'Albert Namatjira' => [null, ['namatjira']],
+        'Emily Kame Kngwarreye' => [null, ['kngwarreye']], 'Clifford Possum Tjapaltjarri' => [null, []], 'Rover Thomas' => [null, []],
+        'Sidney Nolan' => [null, []], 'Brett Whiteley' => [null, []], 'Colin McCahon' => [null, ['mccahon']],
+        'Jacob Lawrence' => [null, []], 'Kerry James Marshall' => [null, []], 'Kehinde Wiley' => [null, []],
+        'Faith Ringgold' => [null, []], 'Emily Carr' => [null, []], 'Tom Thomson' => [null, []], 'Lawren Harris' => [null, []],
+        'Norval Morrisseau' => [null, ['morrisseau']], 'Shen Zhou' => [null, []], 'Tang Yin' => [null, []],
+        'Kanō Eitoku' => [null, ['eitoku']], 'Bhupen Khakhar' => [null, []],
     ];
 
     /**
@@ -460,5 +451,78 @@ final class TriviaData
         'Box' => ['Buxus', ['boxwood']], 'Elder' => ['Sambucus', ['elderberry', 'elderflower']], 'Blackthorn' => ['Prunus spinosa', ['sloe']],
         'Cacao' => ['Theobroma cacao', ['cocoa tree']], 'Kauri' => ['Agathis australis', []], 'Pōhutukawa' => [null, ['pohutukawa']],
         'Cinnamon' => ['Cinnamomum verum', []],
+    ];
+
+    /**
+     * Board games from around the world, ancient and modern.
+     *
+     * @var array<string, array{0: string|null, 1: list<string>}>
+     */
+    public const array BOARD_GAMES = [
+        'Chess' => [null, []], 'Go' => ['Go (game)', ['weiqi', 'baduk']], 'Checkers' => ['Draughts', ['draughts']],
+        'Backgammon' => [null, []], 'Monopoly' => ['Monopoly (game)', []], 'Scrabble' => [null, []], 'Risk' => ['Risk (game)', []],
+        'Catan' => [null, ['settlers of catan', 'the settlers of catan']], 'Cluedo' => [null, ['clue']], 'Mahjong' => [null, ['mah jong', 'mahjongg']],
+        'Ludo' => [null, []], 'Snakes and ladders' => [null, ['chutes and ladders']], 'Chinese checkers' => [null, []],
+        'Mancala' => [null, []], 'Oware' => [null, ['awale']], 'Bao' => ['Bao (game)', []], 'Shogi' => [null, ['japanese chess']],
+        'Xiangqi' => [null, ['chinese chess']], 'Janggi' => [null, ['korean chess']], 'Pachisi' => [null, ['parcheesi']],
+        'Battleship' => ['Battleship (game)', ['battleships']], 'Connect Four' => [null, ['connect 4']], 'Reversi' => [null, ['othello']],
+        'Trivial Pursuit' => [null, []], 'Pictionary' => [null, []], 'Mastermind' => ['Mastermind (board game)', []],
+        'Stratego' => [null, []], 'Diplomacy' => ['Diplomacy (game)', []], 'Carrom' => [null, []],
+        'Pandemic' => ['Pandemic (board game)', []], 'Azul' => ['Azul (board game)', []], 'Dixit' => ['Dixit (board game)', []],
+        'Codenames' => ['Codenames (board game)', []], 'Splendor' => ['Splendor (game)', []],
+        '7 Wonders' => ['7 Wonders (board game)', ['seven wonders']], 'Agricola' => ['Agricola (board game)', []],
+        'Puerto Rico' => ['Puerto Rico (board game)', []], 'Carcassonne' => ['Carcassonne (board game)', []],
+        'Ticket to Ride' => ['Ticket to Ride (board game)', []], 'Twilight Struggle' => [null, []], 'Gloomhaven' => [null, []],
+        'Terraforming Mars' => ['Terraforming Mars (board game)', []], 'Wingspan' => ['Wingspan (board game)', []],
+        'Kingdomino' => [null, []], 'Blokus' => [null, []], 'Sorry!' => ['Sorry! (game)', ['sorry']],
+        'Trouble' => ['Trouble (board game)', ['frustration', 'pop-o-matic']], 'Mouse Trap' => ['Mouse Trap (board game)', ['mousetrap']],
+        'Guess Who?' => [null, ['guess who']], 'The Game of Life' => [null, ['game of life', 'life']],
+        'Hnefatafl' => [null, ['tafl']], 'Nine men\'s morris' => [null, ['mill', 'morris']], 'Senet' => [null, []],
+        'Royal Game of Ur' => [null, ['game of ur', 'ur']], 'Tic-tac-toe' => [null, ['noughts and crosses', 'tic tac toe']],
+        'Halma' => [null, []], 'Labyrinth' => ['Labyrinth (board game)', []], 'Candy Land' => [null, ['candyland']],
+        'Cranium' => ['Cranium (board game)', []], 'Scotland Yard' => ['Scotland Yard (board game)', []],
+        'Axis & Allies' => [null, ['axis and allies']], 'Small World' => ['Small World (board game)', []],
+        'Hex' => ['Hex (board game)', []], 'Fanorona' => [null, []], 'Yut' => ['Yunnori', ['yunnori', 'yutnori']],
+        'Gomoku' => [null, ['five in a row']], 'Crokinole' => [null, []], 'Abalone' => ['Abalone (board game)', []],
+        'Quoridor' => [null, []], 'Santorini' => ['Santorini (game)', []], 'Root' => ['Root (board game)', []],
+        'Scythe' => ['Scythe (board game)', []], 'Cosmic Encounter' => [null, []], 'Arkham Horror' => [null, []],
+        'HeroQuest' => [null, []], 'Patchwork' => ['Patchwork (board game)', []], 'Takenoko' => ['Takenoko (board game)', []],
+    ];
+
+    /**
+     * Festivals and holidays celebrated around the world: religious, seasonal, national and local.
+     *
+     * @var array<string, array{0: string|null, 1: list<string>}>
+     */
+    public const array FESTIVALS = [
+        'Christmas' => [null, ['xmas', 'christmas day']], 'Easter' => [null, []], 'Diwali' => [null, ['deepavali']],
+        'Eid al-Fitr' => [null, ['eid', 'hari raya', 'hari raya aidilfitri']], 'Eid al-Adha' => [null, ['bakri eid', 'kurban bayrami']],
+        'Ramadan' => [null, []], 'Hanukkah' => [null, ['chanukah', 'hanukah']], 'Passover' => [null, ['pesach']],
+        'Rosh Hashanah' => [null, ['jewish new year']], 'Yom Kippur' => [null, []], 'Purim' => [null, []], 'Sukkot' => [null, []],
+        'Lunar New Year' => ['Chinese New Year', ['chinese new year', 'spring festival']],
+        'Mid-Autumn Festival' => [null, ['moon festival', 'mooncake festival']], 'Dragon Boat Festival' => [null, ['duanwu']],
+        'Lantern Festival' => [null, []], 'Qingming Festival' => [null, ['tomb sweeping day', 'qingming']], 'Holi' => [null, []],
+        'Navaratri' => [null, ['navratri']], 'Durga Puja' => [null, []], 'Ganesh Chaturthi' => [null, []],
+        'Raksha Bandhan' => [null, ['rakhi']], 'Janmashtami' => [null, ['krishna janmashtami']], 'Onam' => [null, []],
+        'Pongal' => ['Thai Pongal', ['thai pongal']], 'Vaisakhi' => [null, ['baisakhi']], 'Lohri' => [null, []],
+        'Makar Sankranti' => [null, []], 'Chhath' => [null, ['chhath puja']], 'Songkran' => ['Songkran (Thailand)', []],
+        'Loy Krathong' => [null, []], 'Vesak' => [null, ['wesak', 'buddha day', 'buddha purnima']], 'Obon' => ['Bon Festival', ['bon festival', 'bon']],
+        'Hanami' => [null, ['cherry blossom festival']], 'Tanabata' => [null, []], 'Chuseok' => [null, []],
+        'Seollal' => [null, ['korean new year']], 'Tết' => [null, ['tet', 'tet nguyen dan']], 'Nowruz' => [null, ['persian new year', 'norooz']],
+        'Day of the Dead' => [null, ['dia de los muertos', 'dia de muertos']], 'Carnival' => [null, ['carnaval']],
+        'Rio Carnival' => ['Rio de Janeiro Carnival', []], 'Mardi Gras' => [null, ['fat tuesday', 'shrove tuesday', 'pancake day']],
+        'Oktoberfest' => [null, []], 'Halloween' => [null, []], 'Thanksgiving' => [null, []], 'Hogmanay' => [null, []],
+        'Saint Patrick\'s Day' => [null, ['st patricks day', 'paddys day']], 'Bastille Day' => [null, []],
+        'Guy Fawkes Night' => [null, ['bonfire night']], 'Midsummer' => [null, ['midsommar', 'juhannus', 'saint johns eve']],
+        'Walpurgis Night' => [null, []], 'La Tomatina' => [null, ['tomatina']], 'San Fermín' => ['Festival of San Fermín', ['running of the bulls', 'san fermin']],
+        'Las Fallas' => ['Falles', ['falles', 'fallas']], 'King\'s Day' => ['Koningsdag', ['koningsdag']], 'Kwanzaa' => [null, []],
+        'Inti Raymi' => [null, []], 'Timkat' => [null, []], 'Meskel' => [null, []], 'Up Helly Aa' => [null, []],
+        'Valentine\'s Day' => [null, ['valentines']], 'New Year\'s Eve' => [null, ['new years', 'new year', 'new years day']],
+        'Mawlid' => [null, []], 'Ashura' => [null, []], 'Sinterklaas' => [null, ['saint nicholas day', 'st nicholas day']],
+        'Epiphany' => ['Epiphany (holiday)', ['three kings day', 'dia de reyes']], 'Pentecost' => [null, []], 'Good Friday' => [null, []],
+        'Junkanoo' => [null, []], 'Crop Over' => [null, []], 'Anzac Day' => [null, []], 'Waitangi Day' => [null, []],
+        'Sapporo Snow Festival' => [null, []], 'Harbin Ice Festival' => ['Harbin International Ice and Snow Sculpture Festival', []],
+        'Boryeong Mud Festival' => [null, []], 'Hungry Ghost Festival' => [null, ['ghost festival']], 'Matariki' => [null, []],
+        'Thaipusam' => [null, []],
     ];
 }

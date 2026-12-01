@@ -82,11 +82,11 @@ class QuestionSeeder extends Seeder
                 'suffix' => '(constellation)',
                 'answers' => $withoutAliases(TriviaData::CONSTELLATIONS),
             ],
-            'shakespeare-play' => [
-                'prompt' => 'Name a play by William Shakespeare.',
-                'placeholder' => 'Not Hamlet…',
-                'suffix' => '(play)',
-                'answers' => $withoutAliases(TriviaData::SHAKESPEARE_PLAYS),
+            'board-game' => [
+                'prompt' => 'Name a board game.',
+                'placeholder' => 'Past chess and Monopoly…',
+                'suffix' => '(board game)',
+                'answers' => TriviaData::BOARD_GAMES,
             ],
             'greek-letter' => [
                 'prompt' => 'Name a letter of the Greek alphabet.',
@@ -130,11 +130,11 @@ class QuestionSeeder extends Seeder
                 'suffix' => 'cloud',
                 'answers' => TriviaData::CLOUDS,
             ],
-            'chinese-zodiac' => [
-                'prompt' => 'Name an animal of the Chinese zodiac.',
-                'placeholder' => 'Twelve to choose from…',
-                'suffix' => '(zodiac)',
-                'answers' => $withoutAliases(TriviaData::CHINESE_ZODIAC),
+            'festival' => [
+                'prompt' => 'Name a festival or holiday celebrated somewhere in the world.',
+                'placeholder' => 'Past Christmas…',
+                'suffix' => null,
+                'answers' => TriviaData::FESTIVALS,
             ],
             'si-unit' => [
                 'prompt' => 'Name an SI unit of measurement.',
@@ -269,8 +269,8 @@ class QuestionSeeder extends Seeder
                 'answers' => TriviaData::DANCES,
             ],
             'painter' => [
-                'prompt' => 'Name a famous painter.',
-                'placeholder' => 'Past Picasso…',
+                'prompt' => 'Name a famous painter from anywhere in the world.',
+                'placeholder' => 'Look beyond Europe…',
                 'suffix' => null,
                 'answers' => TriviaData::PAINTERS,
             ],

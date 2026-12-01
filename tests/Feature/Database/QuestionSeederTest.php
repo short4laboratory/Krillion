@@ -52,7 +52,12 @@ it('accepts the obvious and the obscure answers, including nicknames', function 
         ['paris-2024-sport', 'breakdancing', 'Breaking'],
         ['cloud-type', 'thunderhead', 'Cumulonimbus'],
         ['cloud-type', 'Noctilucent', 'Noctilucent'],
-        ['chinese-zodiac', 'sheep', 'Goat'],
+        ['festival', 'dia de los muertos', 'Day of the Dead'],
+        ['festival', 'Songkran', 'Songkran'],
+        ['festival', 'chinese new year', 'Lunar New Year'],
+        ['board-game', 'settlers of catan', 'Catan'],
+        ['board-game', 'clue', 'Cluedo'],
+        ['board-game', 'Senet', 'Senet'],
         ['si-unit', 'meter', 'Metre'],
         ['si-unit', 'Katal', 'Katal'],
         ['eu-language', 'Slovenian', 'Slovene'],
@@ -92,6 +97,9 @@ it('accepts the obvious and the obscure answers, including nicknames', function 
         ['dance-style', 'breakdance', 'Breakdancing'],
         ['painter', 'Van Gogh', 'Vincent van Gogh'],
         ['painter', 'dali', 'Salvador Dalí'],
+        ['painter', 'Tarsila', 'Tarsila do Amaral'],
+        ['painter', 'Namatjira', 'Albert Namatjira'],
+        ['painter', 'MF Husain', 'M. F. Husain'],
         ['mythical-creature', 'nessie', 'Loch Ness Monster'],
         ['tree', 'linden', 'Lime'],
     ];
@@ -122,6 +130,8 @@ it('rejects answers that are not on the key', function () {
         ['tropical-fruit', 'Strawberry'],
         ['mythical-creature', 'Panda'],
         ['tree', 'Rose'],
+        ['board-game', 'Poker'],
+        ['festival', 'Tuesday'],
     ];
 
     $accepted = collect($cases)->filter(fn (array $case): bool => matchOnKey($case[0], $case[1]) !== null);

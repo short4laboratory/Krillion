@@ -72,7 +72,7 @@ Your total score sets your depth. Each zone gets a fair share of the score, so a
 - **Sea life:** sharks, sea mammals, sea creatures without a backbone
 - **Animals:** farm animals, zoo animals, the cat family, marsupials, dog breeds, dinosaurs
 - **Food:** Asian dishes, pasta, cheeses, spices, tropical fruits, culinary herbs, breads
-- **Culture:** Shakespeare plays, Greek letters, Olympian Greek gods, Norse gods, Chinese zodiac animals, tarot major arcana, EU languages, Paris 2024 Olympic sports, orchestra instruments, dance styles, famous painters, mythical creatures
+- **Culture:** board games, festivals and holidays around the world, Greek letters, Olympian Greek gods, Norse gods, tarot major arcana, EU languages, Paris 2024 Olympic sports, orchestra instruments, dance styles, famous painters from anywhere in the world, mythical creatures
 - **Geography:** flags with red, countries bordering exactly two others, landlocked countries, island countries, European capitals
 
 ## Getting started
@@ -130,7 +130,7 @@ Questions and their answer keys live in `database/seeders`:
 |---|---|
 | `QuestionSeeder.php` | The question list: prompt, placeholder, and which answer key to use |
 | `WorldData.php` | Countries and the geography facts the location questions filter by |
-| `TriviaData.php` | Science, nature, culture and language answer keys, including trees, gemstones, orchestra instruments, dance styles, painters and mythical creatures |
+| `TriviaData.php` | Science, nature, culture and language answer keys, including trees, gemstones, orchestra instruments, dance styles, painters, mythical creatures, board games and festivals |
 | `FoodData.php` | Asian dishes, pasta, cheeses, spices, tropical fruits, herbs and breads |
 | `AnimalData.php` | Farm, zoo, cat-family, marsupial, dog-breed, shark, sea-mammal, sea-invertebrate and dinosaur answer keys |
 
