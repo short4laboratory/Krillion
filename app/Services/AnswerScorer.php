@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Enums\FishClass;
 use App\Models\AcceptedAnswer;
+use App\Models\DiveAnswer;
 use App\Models\Question;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Support\Collection;
@@ -41,8 +42,14 @@ class AnswerScorer
     public const float PRIOR_STRENGTH = 60.0;
 
     /**
-     * Until a question has this many real answers, they count at WARMUP_COUNT_DAMPING strength, so a
-     * few testers repeating the same rare answer don't collapse its rarity.
+     * On large keys the prior is worth this many imaginary divers per answer instead, so one repeat
+     * can't vault an obscure answer past most of the key.
+     */
+    public const float PRIOR_STRENGTH_PER_ANSWER = 3.0;
+
+    /**
+     * Real answers start at WARMUP_COUNT_DAMPING strength and ramp linearly to full strength by this
+     * many answers, so a few testers repeating the same rare answer don't collapse its rarity.
      */
     public const int CROWD_WARMUP_THRESHOLD = 30;
 
@@ -114,11 +121,13 @@ class AnswerScorer
         $topAnchor = array_sum(array_slice($shares, 0, $anchorCount)) / $anchorCount;
         $maxRatio = min(self::MAX_RARITY_RATIO_CEILING, max(self::MIN_RARITY_RATIO_FLOOR, self::DYNAMIC_RATIO_PER_ANSWER * $answerCount));
         $ranks = $this->tiedRanks($shares);
+        $topShare = reset($shares);
+        $hasSpread = ($topShare - end($shares)) > 1e-12;
 
         $points = [];
 
         foreach ($shares as $key => $share) {
-            $isFavourite = $ranks[$key] === 0.0 && $share >= $topAnchor;
+            $isFavourite = $hasSpread && abs($share - $topShare) <= 1e-12;
             $ratio = max(1.0, $topAnchor / max($share, self::MIN_SHARE));
             $ratioRarity = min(1.0, log($ratio) / log($maxRatio));
             $percentileRarity = $answerCount > 1 ? $ranks[$key] / ($answerCount - 1) : 0.0;
@@ -141,11 +150,13 @@ class AnswerScorer
     {
         $counts = array_intersect_key($previousCountsByKey, $priorShareByKey);
         $total = array_sum($counts);
-        $damping = $total < self::CROWD_WARMUP_THRESHOLD ? self::WARMUP_COUNT_DAMPING : 1.0;
+        $priorStrength = max(self::PRIOR_STRENGTH, self::PRIOR_STRENGTH_PER_ANSWER * count($priorShareByKey));
+        $damping = self::WARMUP_COUNT_DAMPING
+            + (1.0 - self::WARMUP_COUNT_DAMPING) * min(1.0, $total / self::CROWD_WARMUP_THRESHOLD);
 
         return array_map(
-            fn (string $key): float => (self::PRIOR_STRENGTH * $priorShareByKey[$key] + $damping * ($counts[$key] ?? 0))
-                / (self::PRIOR_STRENGTH + $damping * $total),
+            fn (string $key): float => ($priorStrength * $priorShareByKey[$key] + $damping * ($counts[$key] ?? 0))
+                / ($priorStrength + $damping * $total),
             array_combine(array_keys($priorShareByKey), array_keys($priorShareByKey)),
         );
     }
@@ -160,8 +171,21 @@ class AnswerScorer
     {
         $questions = EloquentCollection::make($questions->all())->loadMissing('acceptedAnswers');
 
-        return $questions->toBase()->mapWithKeys(function (Question $question) use ($limit): array {
-            $shares = $this->effectiveSharesByKey($this->priorSharesByKey($question), $this->previousCounts($question));
+        $countsByQuestion = DiveAnswer::query()
+            ->toBase()
+            ->whereIn('question_id', $questions->modelKeys())
+            ->whereNotNull('answer_key')
+            ->select('question_id', 'answer_key')
+            ->selectRaw('count(*) as times_given')
+            ->groupBy('question_id', 'answer_key')
+            ->get()
+            ->groupBy('question_id');
+
+        return $questions->toBase()->mapWithKeys(function (Question $question) use ($limit, $countsByQuestion): array {
+            $counts = collect($countsByQuestion->get($question->id, []))
+                ->mapWithKeys(fn (object $row): array => [$row->answer_key => (int) $row->times_given])
+                ->all();
+            $shares = $this->effectiveSharesByKey($this->priorSharesByKey($question), $counts);
             $labels = $question->acceptedAnswers->pluck('label', 'key');
             arsort($shares);
 

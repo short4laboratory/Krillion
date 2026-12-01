@@ -47,15 +47,44 @@ it('anchors rarity to the top three answers, not one outlier', function () {
         ->and($points['second'])->toBe(50);
 });
 
-it('blends the prior with earlier divers, at half strength while the question is warming up', function () {
+it('blends the prior with earlier divers, ramping up from half strength while the question warms up', function () {
     $scorer = app(AnswerScorer::class);
     $prior = ['vanilla' => 0.9, 'mango' => 0.1];
+    $tenAnswersDamped = 10 * (0.5 + 0.5 * 10 / 30);
 
     expect($scorer->effectiveSharesByKey($prior))->toBe($prior)
         ->and($scorer->effectiveSharesByKey($prior, ['mango' => 10])['mango'])
-        ->toEqualWithDelta((60 * 0.1 + 5) / (60 + 5), 1e-9)
+        ->toEqualWithDelta((60 * 0.1 + $tenAnswersDamped) / (60 + $tenAnswersDamped), 1e-9)
         ->and($scorer->effectiveSharesByKey($prior, ['mango' => 40])['mango'])
         ->toEqualWithDelta((60 * 0.1 + 40) / (60 + 40), 1e-9);
+});
+
+it('ramps the warmup smoothly, with no cliff at 30 answers', function () {
+    $scorer = app(AnswerScorer::class);
+    $prior = ['vanilla' => 0.9, 'mango' => 0.1];
+    $mangoShareAt = fn (int $total): float => $scorer->effectiveSharesByKey($prior, ['mango' => 2, 'vanilla' => $total - 2])['mango'];
+
+    expect($mangoShareAt(30))->toBeLessThan($mangoShareAt(29))
+        ->and($mangoShareAt(29) - $mangoShareAt(30))->toBeLessThan(0.002);
+});
+
+it('scales the prior with key size, so one repeat barely dents an obscure answer on a large key', function () {
+    $weights = array_map(fn (int $index): float => 0.98 ** $index, range(0, 148));
+    $shares = array_combine(
+        array_map(fn (int $index): string => "answer{$index}", range(0, 148)),
+        array_map(fn (float $weight): float => 0.9995 * $weight / array_sum($weights), $weights),
+    ) + ['obscure' => 0.0005];
+    $scorer = app(AnswerScorer::class);
+
+    expect($scorer->pointsByKey($shares)['obscure'])->toBeGreaterThanOrEqual(90)
+        ->and($scorer->pointsByKey($shares, ['obscure' => 1, 'answer0' => 29])['obscure'])->toBeGreaterThanOrEqual(80);
+});
+
+it('scores every answer tied for favourite at 10', function () {
+    $points = app(AnswerScorer::class)->pointsByKey(['first' => 0.45, 'second' => 0.45, 'third' => 0.07, 'fourth' => 0.03]);
+
+    expect($points['first'])->toBe(10)
+        ->and($points['second'])->toBe(10);
 });
 
 it('lets the crowd take over: a prior-rare answer everyone gives becomes common', function () {

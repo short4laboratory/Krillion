@@ -87,12 +87,14 @@ class SalienceModel
             )) === count(self::WIKIMEDIA_SIGNALS) ? 'wikimedia_full' : 'wikimedia_partial';
         }
 
+        $salience = $this->restandardize($salience);
         $matchedSalience = array_values($salience);
         sort($matchedSalience);
+        $allZipf = $matchedSalience === [] ? ($this->statistics($transformed)['zipf'] ?? null) : null;
 
         foreach (array_diff_key($transformed, $matched) as $key => $signals) {
             if ($matchedSalience === []) {
-                $salience[$key] = 0.0;
+                $salience[$key] = $signals['zipf'] !== null && $allZipf !== null ? $this->zScore($signals['zipf'], $allZipf) : 0.0;
                 $sources[$key] = $signals['zipf'] === null ? 'fallback_tail' : 'subtlex_only';
             } elseif ($signals['zipf'] !== null && isset($statistics['zipf'])) {
                 $tail = self::percentile($matchedSalience, self::SUBTLEX_ONLY_PERCENTILE);
@@ -143,7 +145,34 @@ class SalienceModel
     }
 
     /**
-     * Log-transform the heavy-tailed signals.
+     * Rescale blended salience back to unit spread: averaging partly correlated z-scores shrinks it,
+     * which would otherwise act like a higher softmax temperature.
+     *
+     * @param  array<string, float>  $salience
+     * @return array<string, float>
+     */
+    private function restandardize(array $salience): array
+    {
+        if (count($salience) < 2) {
+            return $salience;
+        }
+
+        $mean = array_sum($salience) / count($salience);
+        $variance = array_sum(array_map(fn (float $value): float => ($value - $mean) ** 2, $salience)) / count($salience);
+        $deviation = sqrt($variance);
+
+        if ($deviation <= self::MIN_DEVIATION) {
+            return $salience;
+        }
+
+        return array_map(
+            fn (float $value): float => max(-self::Z_SCORE_LIMIT, min(self::Z_SCORE_LIMIT, ($value - $mean) / $deviation)),
+            $salience,
+        );
+    }
+
+    /**
+     * Log-transform the heavy-tailed Wikimedia counts; Zipf is already logarithmic.
      *
      * @param  array{qrank: ?int, sitelinks: ?int, monthly_views: ?int, zipf: ?float, is_disambiguated: bool}  $signals
      * @return array{qrank: ?float, sitelinks: ?float, monthly_views: ?float, zipf: ?float, is_disambiguated: bool}
